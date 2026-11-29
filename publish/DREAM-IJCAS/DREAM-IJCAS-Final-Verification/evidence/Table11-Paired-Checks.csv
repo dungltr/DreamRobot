@@ -1,0 +1,7 @@
+world,metric,unit,reported,recomputed_unrounded,recomputed_displayed,status,notes
+A,paired_DREAM_minus_baseline_mean,mm,0.0,0.034,0.0,MATCH,
+A,paired_ci_half_95,mm,0.1,0.057,0.1,MATCH,
+B,paired_DREAM_minus_baseline_mean,mm,-0.5,-0.486,-0.5,MATCH,
+B,paired_ci_half_95,mm,0.3,0.34,0.3,MATCH,
+C,paired_DREAM_minus_baseline_mean,mm,-0.2,-0.191,-0.2,MATCH,
+C,paired_ci_half_95,mm,1.8,1.806,1.8,MATCH,

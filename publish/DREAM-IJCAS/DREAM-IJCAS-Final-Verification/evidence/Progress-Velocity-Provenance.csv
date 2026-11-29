@@ -1,0 +1,7 @@
+study,scoring_s,payload_increment,reference_s,reference_v,integration,timestamp_policy,decoder,evidence
+clean worlds A/B/C,dense Euclidean polyline length s,Delta cumulative s,same cumulative s,recorded twist v,"heading Euler psi+=w*dt; s+=hypot(dx,dy)",0<dt<0.5 gates heading update only; sample kept,arc_s_error: sample-index linear interp; arc_v_error: timestamp-difference segment speed,run_gazebo_benchmark.py::reconstruct; benchmark_speed_channel.py
+noisy forward/two-state,clipped-velocity integral s,Delta cumulative s,same integral s,"clipped noisy vn=max(0,v+noise)","Euler x,y,psi,s += vn*dt",0<dt<0.5 gates update,same decoder,run_gazebo_benchmark.py::reconstruct_noisy
+synthetic families (e4),synthetic s integrated in generator,Delta cumulative s,same s,generator vv,Euler in _drive; speed re-integration in _reintegrate_with_speed,dt fixed 0.05,same decoder,benchmark_e4_trajectories.py
+speed-profile ablation,synthetic s,Delta cumulative s,same s,profile v,Euler in generator,dt fixed 0.05,same decoder,benchmark_mc1_speedprofiles.py
+corridor offline (m7),deployed dashboard odometry,Delta cumulative s,same s,odometry twist,dashboard 20 Hz controller,n/a,same decoder,benchmark_m7_corridor.py / recovery_dashboard_gui.py
+ROS recorder,odometry s_cum,d = s_cum - last_s (arc-length increment); first record d=0,n/a,latest twist v,n/a (recorder),n/a,n/a (serialization),recovery_recorder_server.cpp::record_callback

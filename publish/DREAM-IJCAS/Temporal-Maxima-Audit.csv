@@ -1,0 +1,57 @@
+sha,trace_id,realization,regime,method,metric,max,unit,argmax_sample,argmax_time,left_landmark_index,right_landmark_index,left_landmark_time,right_landmark_time,aggregation_level,evidence_file
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,DREAM path+speed,e_s,0.003918021801,m,5,0.120000,0,10,0.020000,0.220000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,DREAM path+speed,e_v,0.092330970167,m/s,0,0.020000,0,10,0.020000,0.220000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,sweep-angle+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,sweep-angle+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,sweep-abs+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,sweep-abs+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,segment-error+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,segment-error+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,OPW-TR+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World B,0,clean,OPW-TR+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_B.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,DREAM path+speed,e_s,0.002997092466,m,4,0.100000,0,10,0.020000,0.220000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,DREAM path+speed,e_v,0.080965413568,m/s,0,0.020000,0,10,0.020000,0.220000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,sweep-angle+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,sweep-angle+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,sweep-abs+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,sweep-abs+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,segment-error+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,segment-error+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,OPW-TR+speed,e_s,0.001158833097,m,2,0.060000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,World C,0,clean,OPW-TR+speed,e_v,0.053150752159,m/s,0,0.020000,0,5,0.020000,0.120000,per_trace,bench_data/odom_C.csv
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,0,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,0,osc,DREAM,e_v,0.117491405323,m/s,45,2.250000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,1,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,1,osc,DREAM,e_v,0.117491405323,m/s,45,2.250000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,2,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,straight,2,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,0,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,0,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,1,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,1,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,2,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,slalom,2,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,0,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,0,osc,DREAM,e_v,0.120345696454,m/s,163,8.150000,124,164,6.200000,8.200000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,1,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,1,osc,DREAM,e_v,0.120345696454,m/s,163,8.150000,124,164,6.200000,8.200000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,2,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,gentle-arc,2,osc,DREAM,e_v,0.120345696454,m/s,163,8.150000,124,164,6.200000,8.200000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,0,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,0,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,1,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,1,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,2,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,s-curve,2,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,0,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,0,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,1,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,1,osc,DREAM,e_v,0.119211357563,m/s,102,5.100000,66,103,3.300000,5.150000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,2,osc,DREAM,e_s,0.070395073670,m,28,1.400000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,l-turn,2,osc,DREAM,e_v,0.117491405323,m/s,45,2.250000,0,46,0.000000,2.300000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,0,osc,DREAM,e_s,0.063168066598,m,267,13.350000,243,284,12.150000,14.200000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,0,osc,DREAM,e_v,0.120788202013,m/s,283,14.150000,243,284,12.150000,14.200000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,1,osc,DREAM,e_s,0.051671724357,m,266,13.300000,244,281,12.200000,14.050000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,1,osc,DREAM,e_v,0.118862271634,m/s,280,14.000000,244,281,12.200000,14.050000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,2,osc,DREAM,e_s,0.040268090107,m,265,13.250000,244,278,12.200000,13.900000,per_trace,benchmark_e4_trajectories.py (synthetic)
+84a2798cd46565b3dd72f9210511a7f5f7f1cf1e,figure-eight,2,osc,DREAM,e_v,0.110721815676,m/s,54,2.700000,54,81,2.700000,4.050000,per_trace,benchmark_e4_trajectories.py (synthetic)

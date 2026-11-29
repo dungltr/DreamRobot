@@ -52,5 +52,9 @@ publish/**/*.md
 publish/**/*.pdf
 publish/**/*.docx
 publish/arxiv/
-publish/DREAM-IJCAS/
+# publish/DREAM-IJCAS/ — keep working files local, but push CSV verification data for reviewers
+publish/DREAM-IJCAS/**
+!publish/DREAM-IJCAS/
+!publish/DREAM-IJCAS/**/
+!publish/DREAM-IJCAS/**/*.csv
 

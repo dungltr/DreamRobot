@@ -1,0 +1,4 @@
+world,paired_mean_PE_true_DREAM_minus_baseline,ci_half_95,n
+A,3.4e-05,5.7e-05,50
+B,-0.000486,0.00034,50
+C,-0.000191,0.001806,50

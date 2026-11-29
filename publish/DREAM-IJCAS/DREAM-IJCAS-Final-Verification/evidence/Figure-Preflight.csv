@@ -1,0 +1,11 @@
+figure,asset,sha256,vector_or_raster,fonts,labels,status,evidence
+Fig 1,fig2_linearity.pdf,6723ca5d7ab05ae127899039a7215707ca9d5a99ccde1f4ee8b67400a0ecafaf,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 2,fig1_Architecture_new.pdf,0f6a461416a64fc9a6d17edf8ea1c5b3276b9dc60f8d276c660c733a69644039,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 3,fig3_reconstruction.pdf,9059320391924383672be9033aced9a8f902c549ced2c2a9f2abd1c7ba71e958,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 3,fig7_landmarks.pdf,68b0a27db696b0dcbd5c5476d9d8078ad591d3a053b50b90e2e5bc0ca92fecff,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 3,fig8_return_path.pdf,bd5d45e621706524fdc6fbf073da2527eb80fc812c11dc3634fb074eadaf7b02,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 4,fig5_tradeoff.pdf,c829360993fa792d4117b782ba245f904e02258275e85458c518320dabbba86b,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 4,fig4_sweep.pdf,91d56c04241ed975bb872fbc053bff325fc3553efe6d48d7ec776eba5654a51c,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 5,fig10_pareto.pdf,49b9efd1e4bd283e42541b2ad9ca1831cc6fea356a391ebcaac72f75fefb3b62,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig 6,fig9_corridor_demo.pdf,d4d93c2895d5ee585cfe43d7ef137d4c9763b6cd0318734ca2cb8068c9c69a43,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route
+Fig S1,fig_noise_sweep_2state.pdf,40dc961c9285f98c0920c8bf428f3a25681f976b5e0d3282def551a738ef1abd,vector,all-embedded,text-label-checked,PASS (vector/fonts); visual BLOCKED,no original export; eye review not performed on this route

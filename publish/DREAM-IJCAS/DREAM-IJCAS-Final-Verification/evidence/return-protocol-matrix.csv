@@ -1,0 +1,13 @@
+protocol,phase,quantity,actual_rule,source_file,function,line_range,commit,status,note
+three-world clean,forward reconstruction,heading psi,"psi += w*dt, only when 0<dt<0.5",run_gazebo_benchmark.py,reconstruct,246-260,84a2798…,PASS,first-order Euler from angular rate
+three-world clean,forward reconstruction,progress s,"s += hypot(dx,dy) (dense polyline length)",run_gazebo_benchmark.py,reconstruct,246-260,84a2798…,PASS,non-negative; not v-integral
+noisy two-state,forward+return integration,"x,y,psi,s",Euler: psi+=wn*dt; x+=vn cos psi dt; y+=vn sin psi dt; s+=vn*dt,run_gazebo_benchmark.py,reconstruct_noisy,666-688,84a2798…,PASS,"vn=max(0, v+noise)"
+noisy two-state,noise,draws/seed,"forward seed Random(5000+r), return Random(9000+r)",run_gazebo_benchmark.py,run_noise_robustness,~810-880,84a2798…,PASS,phase-separated bases
+closed-loop return,pi-turn,angular command,"w=clamp(2*err, ±0.8); stop when |err|<0.03",recovery_controller.cpp,rotate_in_place,225-254,84a2798…,PASS,separate 12 s deadline
+closed-loop return,translational return,speed,"v=0.12*max(0,cos alpha); near-origin min(v,max(0.02,0.12*min(d/0.4,1)))",recovery_controller.cpp,follow_path_pure_pursuit,315-404,84a2798…,PASS,
+closed-loop return,translational return,steering,"w=clamp(2*v*sin alpha/0.45, ±0.25)",recovery_controller.cpp,follow_path_pure_pursuit,315-404,84a2798…,PASS,nominal lookahead in denominator
+closed-loop return,translational return,slew,0.20 m/s^2 and 0.50 rad/s^2,recovery_controller.cpp,follow_path_pure_pursuit,343-400,84a2798…,PASS,
+closed-loop return,nearest-point,tie,first minimum in index scan,recovery_controller.cpp,follow_path_pure_pursuit,360-370,84a2798…,PASS,first-min tie
+closed-loop return,stopping,controller stop,estimate distance < 0.03 m,recovery_controller.cpp,follow_path_pure_pursuit,354-357,84a2798…,PASS,
+corridor,supervisory stop,driver completion,odometry distance < 0.06 m after trigger,run_headless_auto_test.py,(driver loop),344-349,84a2798…,PASS,separate from controller 0.03 m
+offline replay (m9),return,controller params,"same base speed 0.12, lookahead 0.45, stop 0.03, slew 0.20/0.50",benchmark_m9_corner_sweep.py,simulate_return,73-161,84a2798…,PASS,
