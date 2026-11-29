@@ -43,6 +43,8 @@ paper/**/*.tex
 paper/**/*.md
 paper/**/*.pdf
 paper/**/*.docx
+# Reviewer-facing reproducibility checklist is public
+!paper/reproducibility_checklist.md
 traodoi/**/*.tex
 traodoi/**/*.md
 traodoi/**/*.pdf
