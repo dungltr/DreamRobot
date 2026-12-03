@@ -32,6 +32,7 @@ Why path linearity instead of heading-vs-time R^2:
 """
 
 import math
+from collections import deque
 
 
 class LinFitAccumulator:
@@ -193,23 +194,29 @@ class DreamSampler:
         self.max_segment_length = (float(max_segment_length)
                                    if max_segment_length is not None else None)
 
-        self._window = []                      # (t_local, x, y, s)
+        self._window = deque()                 # (t_local, dx, dy, s, ell)
         self._path = PathLinearityAccumulator()
         self._speed = LinFitAccumulator()
         self._anchor = None        # absolute time of the current window origin
+        self._anchor_xy = None     # (x, y) of the current window origin (spatial centering)
         self._last_event_t = None  # absolute time of the previous boundary landmark
         self._segment_s0 = None    # cumulative s at the start of the current segment
+        self._prev_s = None        # previous signed progress (for positive arc length)
+        self._ell = 0.0            # total positive arc length travelled
         self.n_events = 0          # number of landmarks emitted
 
     # -- window helpers ---------------------------------------------------- #
     def _append(self, t, x, y, s):
-        self._window.append((t, x, y, s))
-        self._path.add(x, y)
+        ax, ay = self._anchor_xy
+        dx = x - ax
+        dy = y - ay
+        self._window.append((t, dx, dy, s, self._ell))
+        self._path.add(dx, dy)
         self._speed.add(t, s)
 
     def _drop_oldest(self):
-        t, x, y, s = self._window.pop(0)
-        self._path.remove(x, y)
+        t, dx, dy, s, _ell = self._window.popleft()
+        self._path.remove(dx, dy)
         self._speed.remove(t, s)
 
     def _goodness(self):
@@ -220,19 +227,21 @@ class DreamSampler:
             return lin
         return min(lin, self._speed.r2())
 
-    def _flush(self, t, s):
+    def _flush(self, t, x, y, s):
         """Emit a boundary landmark at the current window tail and restart the
         window (used for both regression transitions and the segment-length
         guard)."""
         self._last_event_t = t
         self.n_events += 1
-        tl, bx, by, bs = self._window[-1]
-        self._anchor += tl
-        self._window = [(0.0, bx, by, bs)]
+        # Reset the window and both accumulators at the boundary sample. The
+        # spatial anchor is re-centered on the boundary position so subsequent
+        # (dx, dy) values stay small even when world coordinates are large.
+        self._anchor = t
+        self._anchor_xy = (x, y)
+        self._window = deque()
         self._path = PathLinearityAccumulator()
         self._speed = LinFitAccumulator()
-        self._path.add(bx, by)
-        self._speed.add(0.0, bs)
+        self._append(0.0, x, y, s)
         self._segment_s0 = s
         return True
 
@@ -246,18 +255,27 @@ class DreamSampler:
         """
         if self._anchor is None:
             self._anchor = t
+            self._anchor_xy = (x, y)
             self._last_event_t = t
             self._segment_s0 = s
+            self._prev_s = s
+            self._ell = 0.0
             self._append(0.0, x, y, s)
             self.n_events += 1
             return True
+
+        # Positive arc length increment. `s` keeps its sign for the R^2 speed
+        # regression; the non-negative `ell` is used only by the window-arc cap,
+        # so the cap still truncates when the robot reverses (v < 0).
+        self._ell += abs(s - self._prev_s)
+        self._prev_s = s
 
         t_local = max(0.0, t - self._anchor)
         self._append(t_local, x, y, s)
         while len(self._window) > self.max_window_size:
             self._drop_oldest()
         if self.max_window_arc is not None and len(self._window) > 1:
-            while self._window[-1][3] - self._window[0][3] > self.max_window_arc:
+            while self._window[-1][4] - self._window[0][4] > self.max_window_arc:
                 self._drop_oldest()
 
         if len(self._window) < self.min_window_size:
@@ -270,13 +288,13 @@ class DreamSampler:
             # segment would never emit a landmark.
             if (self.max_segment_length is not None
                     and (s - self._segment_s0) >= self.max_segment_length):
-                return self._flush(t, s)
+                return self._flush(t, x, y, s)
             return False
         if t - self._last_event_t < self.min_event_spacing:
             return False
 
         # Transition event: restart the window at the boundary point.
-        return self._flush(t, s)
+        return self._flush(t, x, y, s)
 
     @property
     def last_event_t(self):
@@ -312,7 +330,7 @@ class VelocityDreamSampler:
         self.max_window_size = int(max_window_size)
         self.min_event_spacing = float(min_event_spacing)
 
-        self._window = []                  # (t_local, v, w)
+        self._window = deque()             # (t_local, v, w)
         self._vel = LinFitAccumulator()    # v(t)
         self._ang = LinFitAccumulator()    # w(t)
         self._anchor = None
@@ -325,7 +343,7 @@ class VelocityDreamSampler:
         self._ang.add(t, w)
 
     def _drop_oldest(self):
-        t, v, w = self._window.pop(0)
+        t, v, w = self._window.popleft()
         self._vel.remove(t, v)
         self._ang.remove(t, w)
 
@@ -362,7 +380,7 @@ class VelocityDreamSampler:
         self.n_events += 1
         tl, bv, bw = self._window[-1]
         self._anchor += tl
-        self._window = [(0.0, bv, bw)]
+        self._window = deque([(0.0, bv, bw)])
         self._vel = LinFitAccumulator()
         self._ang = LinFitAccumulator()
         self._vel.add(0.0, bv)

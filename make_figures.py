@@ -172,7 +172,7 @@ def fig_reconstruction():
     psi_d = _interp_psi(recon, d_idx)
 
     fig, ax = plt.subplots(figsize=(6.4, 2.2))
-    ax.plot(t, psi_true, "k-", lw=1.0, label="True $\\psi(t)$")
+    ax.plot(t, psi_true, "k-", lw=1.0, label="Odom ref. $\\psi(t)$")
     ax.plot(t, psi_b, "b--", lw=0.8, label=f"Baseline ($N$={len(b_idx)})")
     ax.plot(t, psi_d, "r-.", lw=0.9, label=f"DREAM ($N$={len(d_idx)})")
     for i in d_idx:

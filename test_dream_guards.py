@@ -174,6 +174,18 @@ def main():
     check("negative-v", True,
           f"events={len(ev)} (documented: no |v| convention; s decreasing)")
 
+    # 13. Large coordinates with anchor-relative spatial centering: a straight
+    #     line offset by 1e6 m must still be classified as perfectly linear
+    #     (only the start landmark). Absolute (x, y) running sums would suffer
+    #     catastrophic cancellation at these offsets; centering on the window
+    #     anchor keeps the accumulators well-conditioned.
+    sm = dream_core.DreamSampler(r2_threshold=0.98)
+    big_line = _line(4.0, v=0.2)
+    big_line = [(t, x + 1e6, y + 1e6, s) for (t, x, y, s) in big_line]
+    ev = _run(sm, big_line)
+    check("large-coords-accuracy", len(ev) == 1,
+          f"events={len(ev)} (expected 1: straight at 1e6 m stays linear)")
+
     npass = sum(1 for _, c, _ in results if c)
     print(f"\n{'-'*60}\n{npass}/{len(results)} checks PASS")
 

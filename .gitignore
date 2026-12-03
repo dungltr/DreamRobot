@@ -62,3 +62,6 @@ publish/DREAM-IJCAS/**
 # Canonical final verification package (checksums, audit reports, patches) for reviewers
 !publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/**
 
+
+# Large external real-world dataset (download from the source URL in benchmark_real_odometry.py)
+bench_data/real_intel/

@@ -1,0 +1,3 @@
+config,N,zone1_vref,zone2_vref,return_time_s,zone_mean_speed,zone_slow_frac,finished
+path-only,1,0.180000,0.180000,37.16,0.18,0.0,1
+path+speed,5,0.154539,0.145240,71.32,0.108,0.412,1
