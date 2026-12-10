@@ -37,16 +37,18 @@ import benchmark_speed_channel as sc       # noqa: E402
 import dream_core                          # noqa: E402
 
 
-def _speed_hybrid(recon, geom_fn, r2_th):
+def _speed_hybrid(recon, geom_fn, r2_th, spacing=0.2):
     """Combine a geometric trigger `geom_fn` (which itself returns landmark
     indices and resets on each emission) with the distance--time R^2 channel.
     For simplicity the geometric state is rebuilt from the segment since the
     last landmark, matching the online reset semantics of DREAM's speed channel.
     `geom_fn(recon, start, i)` returns True when a landmark must be emitted at
-    index i, given the segment since `start`."""
+    index i, given the segment since `start`. `spacing` is the minimum
+    inter-landmark time, matching DREAM's guard."""
     speed = dream_core.LinFitAccumulator()
     idx = [0]
     anchor_t = recon[0][0]
+    last_t = recon[0][0]
     anchor_i = 0
     n_samples = 1
     for i, (t, _x, _y, _psi, s, _v) in enumerate(recon):
@@ -58,10 +60,11 @@ def _speed_hybrid(recon, geom_fn, r2_th):
             continue
         trig_geo = geom_fn(recon, anchor_i, i)
         trig_speed = speed.r2() < r2_th
-        if trig_geo or trig_speed:
+        if (trig_geo or trig_speed) and (t - last_t) >= spacing:
             idx.append(i)
             anchor_t = t
             anchor_i = i
+            last_t = t
             speed = dream_core.LinFitAccumulator()
             speed.add(0.0, s)
             n_samples = 1

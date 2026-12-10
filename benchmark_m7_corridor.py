@@ -153,6 +153,7 @@ SAMPLERS = {
     "DREAM": lambda recon: rb.dream_sampler(
         recon, r2_threshold=0.98, max_window_size=DREAM_MAX_WINDOW,
         max_window_arc=DREAM_ARC_CAP),
+    "OPW-TR": lambda recon: bb.opw_tr(recon, eps=0.05),
 }
 
 

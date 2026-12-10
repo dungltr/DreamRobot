@@ -36,13 +36,15 @@ def load_recon(name):
     return rb.reconstruct(raw)
 
 
-def sweep_angle_speed(recon, angle=0.5, r2_th=0.98):
+def sweep_angle_speed(recon, angle=0.5, r2_th=0.98, spacing=0.2):
     """Hybrid: emit a landmark when EITHER the net wrapped heading change since
     the previous landmark exceeds `angle`, OR the distance-time linearity R^2
-    falls below `r2_th` (a speed change). Resets both accumulators on trigger."""
+    falls below `r2_th` (a speed change). Resets both accumulators on trigger.
+    `spacing` is the minimum inter-landmark time, matching DREAM's guard."""
     speed = dream_core.LinFitAccumulator()
     idx = [0]
     anchor_t = recon[0][0]
+    last_t = recon[0][0]
     cum = 0.0
     last_psi = recon[0][3]
     n_samples = 1
@@ -63,10 +65,11 @@ def sweep_angle_speed(recon, angle=0.5, r2_th=0.98):
             continue
         trig_geo = abs(cum) >= angle
         trig_speed = speed.r2() < r2_th
-        if trig_geo or trig_speed:
+        if (trig_geo or trig_speed) and (t - last_t) >= spacing:
             idx.append(i)
             cum = 0.0
             anchor_t = t
+            last_t = t
             speed = dream_core.LinFitAccumulator()
             speed.add(0.0, s)
             n_samples = 1

@@ -114,12 +114,18 @@ def noisy_recon(recon, rng, sigma_v=0.01, sigma_w=0.02):
     return est
 
 
-def _ci(values, z=1.96):
+def _ci(values, z=None):
     n = len(values)
     m = sum(values) / n
     if n < 2:
         return m, 0.0
     var = sum((v - m) ** 2 for v in values) / (n - 1)
+    if z is None:
+        try:
+            from scipy import stats
+            z = stats.t.ppf(0.975, n - 1)
+        except Exception:
+            z = 1.96
     return m, z * (var / n) ** 0.5
 
 
