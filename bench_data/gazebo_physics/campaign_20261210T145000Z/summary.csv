@@ -1,0 +1,5 @@
+run_id,mode,code_commit,capture_status,recovery_status,odom_endpoint_m,world_endpoint_m,chassis_bumper_contacts,notes
+auto1/run01,Auto-1,f3c023bcafa9059b59d980e539aa6f49b72350fa,invalid_capture,completed,0.00000,5.83392,0,reproduction unreliable (off-corridor)
+auto2/run01,Auto-2,f3c023bcafa9059b59d980e539aa6f49b72350fa,invalid_capture,completed,0.00000,0.00000,0,reproduction unreliable (off-corridor)
+auto3/run01,Auto-3,f3c023bcafa9059b59d980e539aa6f49b72350fa,invalid_capture,completed,0.00050,0.00050,0,reproduction unreliable (off-corridor)
+auto4/run01,Auto-4,f3c023bcafa9059b59d980e539aa6f49b72350fa,invalid_capture,completed,0.00000,0.00000,0,reproduction unreliable (off-corridor)
