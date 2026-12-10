@@ -101,3 +101,29 @@ offline tables.
   `publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/`; the two files that differ
   from the pinned snapshot change only unrelated code, with patches archived
   alongside.
+
+## 7. Native Ubuntu 22.04 corridor-demo reproduction (2026-12-11)
+
+The four-mode end-to-end corridor demonstration (`run_headless_auto_test.py`,
+Table `tab:corridor`) was re-run on a native Ubuntu 22.04 host (Python 3.10.12,
+ROS 2 Humble, Gazebo Fortress 6.18) at commit
+`e8916e93882a1ad9e1d7443679a5373505750801`, superseding the invalid campaign
+archived in `bench_data/gazebo_physics/campaign_20261210T145000Z/` (which used
+a Python 3.10 shim + a dashboard stub and produced unreliable odometry). Two
+environment fixes were required on this host (no code change): (i)
+`pip install --user "numpy<2"` because apt `matplotlib 3.5.1` is incompatible
+with numpy 2.x; (ii) `IGN_IP=127.0.0.1 ROS_LOCALHOST_ONLY=1` because the host's
+VPN (`tun1`) and Docker (`docker0`) interfaces break ignition-transport and DDS
+topic discovery.
+
+Reproduction command:
+`IGN_IP=127.0.0.1 ROS_LOCALHOST_ONLY=1 python3 run_headless_auto_test.py`.
+
+Results (return odom / return world, in m): Auto 1 0.05960/0.05537, Auto 2
+0.05994/0.00388, Auto 3 0.05980/0.05557, Auto 4 0.05971/0.05548; all
+`coll=None`, zero bumper contacts. Auto 1/3/4 reproduce Table 8 world endpoints
+(0.05562/0.05546/0.05554 m) within run-to-run variation; Auto 4 is 0.06 mm from
+the manuscript 0.05554 m. Auto 2 in this run returned to 0.00388 m (odometry
+0.05994 m), a larger odometry-vs-world divergence that does not reproduce
+Table 8's 0.05543 m cell; it is archived as-is, not used to overwrite the
+manuscript value. Full per-run logs: `bench_data/gazebo_physics/campaign_20261210T170000Z/`.
