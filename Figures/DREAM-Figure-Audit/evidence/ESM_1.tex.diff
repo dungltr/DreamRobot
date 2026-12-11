@@ -1,0 +1,24 @@
+--- before/ESM_1.tex
++++ after/ESM_1.tex
+@@ -1033,9 +1033,11 @@
+ \begin{figure}[H]
+ \centering
+ \includegraphics[width=0.90\linewidth,height=0.35\textheight,keepaspectratio]{figures/fig_noise_sweep_2state.pdf}
+-\caption{Two-state empirical success fraction ($\mathrm{PE}_{\mathrm{true}}<0.06$~m; 50 runs per noise setting and selected world)}
++\caption{Offline two-state empirical success fraction ($\mathrm{PE}_{\mathrm{true}}<0.06$~m; 50 noise realizations per setting and selected world; no additional Gazebo physics trials)}
+ \label{fig:sensitivity}
+ \end{figure}
++
++For the displayed noise grid, an independent offline re-evaluation of all 24 distinct world/noise settings (50 seeds per setting) found no run excluded by the legacy fewer-than-two-landmark gate. The reported fractions therefore use the full denominator of 50 in this grid. The nominal setting appears in both panels.
+ 
+ \subsection{Extended perturbation protocol and results}
+ \label{sec:m5}
+@@ -1184,7 +1186,7 @@
+ \includegraphics[width=\linewidth,height=0.35\textheight,keepaspectratio]{figures/fig4_sweep.pdf}
+ \par\smallskip\textnormal{(b) Raw emitted landmark counts.}
+ \end{minipage}
+-\caption{Threshold response: (a) return-path deviation; (b) sampler count. Panel (a) uses a numeric threshold axis; panel (b) uses discrete threshold categories}
++\caption{Threshold response on the recorded A/B/C odometry: (a) offline kinematic return-path deviation; (b) raw emitted sampler count. Panel (a) uses a numeric threshold axis; panel (b) uses discrete threshold categories}
+ \label{fig:sweep}
+ \end{figure}
+ \subsubsection{Local theory check}

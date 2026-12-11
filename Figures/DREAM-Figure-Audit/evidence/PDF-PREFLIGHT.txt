@@ -1,0 +1,93 @@
+fig10_pareto.pdf
+Pages:           1
+Page size:       512.4 x 242.4 pts
+File size:       21254 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     23  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     30  0
+
+fig1_Architecture_new2.pdf
+Pages:           1
+Page size:       501.643 x 149.078 pts
+File size:       48305 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+NQFYPR+CMSS9                         Type 1            Builtin          yes yes yes      7  0
+WDGAYA+CMSS8                         Type 1            Builtin          yes yes yes      8  0
+RWDBEU+CMTT9                         Type 1            Builtin          yes yes yes      9  0
+GUIWAR+CMMI8                         Type 1            Builtin          yes yes yes     10  0
+ABVPLG+CMTT8                         Type 1            Builtin          yes yes yes     11  0
+
+fig2_linearity.pdf
+Pages:           1
+Page size:       369.1 x 163.2 pts
+File size:       15556 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     17  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     24  0
+
+fig3_reconstruction.pdf
+Pages:           1
+Page size:       483.6 x 181.201 pts
+File size:       50648 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     15  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     22  0
+
+fig4_sweep.pdf
+Pages:           1
+Page size:       354 x 188.401 pts
+File size:       14836 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     15  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     22  0
+
+fig5_tradeoff.pdf
+Pages:           1
+Page size:       354 x 188.401 pts
+File size:       16110 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     18  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     25  0
+
+fig7_landmarks.pdf
+Pages:           1
+Page size:       382.708 x 188.401 pts
+File size:       34252 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     17  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     24  0
+
+fig8_return_path.pdf
+Pages:           1
+Page size:       382.785 x 188.402 pts
+File size:       51234 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     15  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     22  0
+
+fig9_corridor_groundtruth.pdf
+Pages:           1
+Page size:       519.6 x 153.495 pts
+File size:       130294 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     15  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     22  0
+
+fig_noise_sweep_2state.pdf
+Pages:           1
+Page size:       512.341 x 210 pts
+File size:       20100 bytes
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+GCWXDV+DejaVuSans-Oblique            CID TrueType      Identity-H       yes yes yes     21  0
+BMQQDV+DejaVuSans                    CID TrueType      Identity-H       yes yes yes     28  0
+

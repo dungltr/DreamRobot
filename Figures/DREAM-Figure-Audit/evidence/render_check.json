@@ -1,0 +1,14 @@
+{
+  "world_C_samples": 1695,
+  "dense_transport_rounding_max_units": 5e-07,
+  "raw_baseline": 33,
+  "raw_DREAM": 3,
+  "C_kinematic_return_samples": 2095,
+  "C_kinematic_return_endpoint_m": 0.029811011088271194,
+  "pareto_rows": 74,
+  "threshold_rows": 15,
+  "noise_unique_settings": 24,
+  "noise_runs": 1200,
+  "noise_excluded": 0,
+  "noise_percentages_match_ESM": true
+}

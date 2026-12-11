@@ -1,0 +1,40 @@
+--- before/DREAM-IJCAS.tex
++++ after/DREAM-IJCAS.tex
+@@ -359,7 +359,7 @@
+ \includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{figures/fig8_return_path.pdf}
+ \par\smallskip\textnormal{(c) Forward and return paths.}
+ \end{minipage}
+-\caption{World~C diagnostics: (a) heading reconstruction against the recorded odometry reference, (b) raw landmark placement, and (c) position-only replay with boundary completion. The path panels use different horizontal and vertical axis scales}
++\caption{World~C diagnostics: (a) heading integrated from recorded angular-rate odometry and raw-landmark interpolation restricted to supported intervals, (b) offline raw landmark selection at recorded odometry positions, and (c) recorded forward odometry and offline position-only kinematic return with boundary completion. The path panels use different horizontal and vertical axis scales}
+ \label{fig:recon}
+ \end{figure*}
+ 
+@@ -427,7 +427,7 @@
+ \begin{figure*}[!tbp]
+ \centering
+ \includegraphics[width=0.7\linewidth]{figures/fig10_pareto.pdf}
+-\caption{Geometric threshold sweep and nondominated points within the evaluated threshold grid; the plotted Pareto label denotes nondominance within the sampled configurations}
++\caption{Geometric threshold sweep on the recorded B/C odometry and nondominated points within the sampled configurations. The hybrid uses 0.2~s minimum spacing; counts include both boundaries. The dashed line connects nondominated grid points, not a continuous optimal frontier}
+ \label{fig:pareto}
+ \end{figure*}
+ 
+@@ -584,7 +584,7 @@
+ \label{sec:corridor}
+ Four Auto modes (turn-then-drive and quintic-spline following, each with fixed and adaptive speed) traverse a 1.7~m-wide, 15~m-long corridor with two staggered obstacles and a scheduled Boolean loss at 100\% of nominal forward distance. Table~\ref{tab:auto} retains the four archived original-protocol runs (0.06~m driver gate). Odometry is sampled before cleanup; Last GT is the last world-frame sample, not a synchronized stationary endpoint. Auto~2 was still moving at the last original sample. The separate settle diagnostic yielded a stationary world distance of 0.02888~m (also 0.02888~m in driver odometry) and is not substituted into the table. The four original runs and one diagnostic have empty chassis bumper contact files; without independent positive-control verification this records no matching events, not a collision-free guarantee. Online Resource~1 details these limits.
+ 
+-The separate offline nominal 100\% loss check (\texttt{test\_auto\_recovery\_sim.py}, geometry strategy) reports counts 9/9/4/4 with a 1~m fit cap and geometric clearances, not physics-recording counts. Event-source splits were not logged. Fig.~\ref{fig:corridor} is a separate deterministic kinematic illustration at 90\% nominal loss, not an additional physics trial. The offline four-mode/four-loss-fraction sweep uses the 0.03~m controller stop (Table~\DreamExternalRef{tab:m7}); DREAM retained 4--9 landmarks versus 77--140 for the two-rate baseline and 8--9 for OPW-TR, which also completed without intersection in the separate geometry check. No obstacle-avoidance or actual tracking-loss detection is validated.
++The separate offline nominal 100\% loss check (\texttt{test\_auto\_recovery\_sim.py}, geometry strategy) reports counts 9/9/4/4 with a 1~m fit cap and geometric clearances, not physics-recording counts. Event-source splits were not logged. Fig.~\ref{fig:corridor} plots all 13,769 archived world-frame poses from Auto~4 run01, the same run as the physics row of Table~\ref{tab:auto}. The display separates the trajectory at its maximum $x$ position; this is not an identified camera-loss timestamp. No forward-only landmark markers are inferred from the full-session YAML. The offline four-mode/four-loss-fraction sweep uses the 0.03~m controller stop (Table~\DreamExternalRef{tab:m7}); DREAM retained 4--9 landmarks versus 77--140 for the two-rate baseline and 8--9 for OPW-TR, which also completed without intersection in the separate geometry check. No obstacle-avoidance or actual tracking-loss detection is validated.
+ \begin{table*}[!tbp]
+ \caption{Scheduled camera-loss corridor integration: driver-reported odometry and last-recorded Gazebo world distances under the original termination protocol, with separate offline landmark counts and geometric clearances.}
+ \label{tab:auto}
+@@ -611,8 +611,8 @@
+ \end{table*}
+ \begin{figure*}[!tbp]
+ \centering
+-\includegraphics[width=0.7\linewidth]{figures/fig9_corridor_demo2.pdf}
+-\caption{Corridor demonstration (Auto~4): deterministic kinematic reproduction with scheduled vision loss at 90\% of the nominal reference-path length, not a separate Gazebo physics trial}
++\includegraphics[width=0.7\linewidth]{figures/fig9_corridor_groundtruth.pdf}
++\caption{Corridor demonstration (Auto~4 run01): 13,769 recorded Gazebo world-frame poses from the original-protocol campaign of Table~\ref{tab:auto}, with nominal wall and obstacle geometry. The two displayed trajectory portions are separated at maximum $x$ (not a measured vision-loss timestamp); the last recorded distance is 0.05548~m. No forward-only landmark set is inferred}
+ \label{fig:corridor}
+ \end{figure*}
+ 

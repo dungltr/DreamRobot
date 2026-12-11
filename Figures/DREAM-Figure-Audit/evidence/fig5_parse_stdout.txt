@@ -1,0 +1,17 @@
+{
+  "git_blob_sha1": "90b532a4454f47b0af48b32d0ea5883810c38718",
+  "sha256": "1b0e3b9053f39a5e2c1ca47372874e74f1600b06d31c9f801e7267a6deeff43b",
+  "samples": 13769,
+  "first_sim_s": 5.97,
+  "last_sim_s": 240.166,
+  "peak_x_index": 7238,
+  "peak_x_sim_s": 129.105,
+  "peak_x_m": 11.981183839104789,
+  "last_x_m": 0.05448003237873115,
+  "last_y_m": -0.010498449769994447,
+  "last_gt_m": 0.05548235192888538,
+  "last_relative_to_start_m": 0.0554823221935296,
+  "last_constant_xy_sim_s": 2.9749999999999943,
+  "trigger_timestamp": "not archived in this pose stream; not inferred",
+  "max_sample_step_m": 0.003599998865463544
+}
