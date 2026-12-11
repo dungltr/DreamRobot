@@ -23,10 +23,16 @@ which drift linearly at ~0.019 m/s until the stream is cut).
 
 ## Fix applied (no controller or physics change)
 
-`run_headless_auto_test.py` was changed so the run ends only after the recovery
-controller has finished (zero `/cmd_vel`) and the robot has stayed stopped for a
-6 s settle window, instead of the `2 s + odom < 0.06 m` gate. The controller,
-sampler, recorder, sanitizer, bridge and world are unchanged.
+`run_headless_auto_test.py` was changed so the run ends only after six
+wall-clock seconds since the last received nonzero `/cmd_vel` (|v| or |w| >
+1e-3), with the post-trigger timeout extended from 120 to 210 s, instead of the
+`2 s + odom < 0.06 m` gate. The controller, sampler, recorder, sanitizer, bridge
+and world are unchanged. The patch changes the driver termination/cleanup timing
+and timeout, not the recovery-controller source. A command-message gap can also
+satisfy the gate, so physical rest is checked separately from the recorded
+ground-truth trajectory. The equality of the reported odometry and world
+distances is consistent with the simulator-provided pose input and is not
+independent evidence of drift compensation.
 
 ## Result
 
@@ -61,8 +67,8 @@ ends at the same (x, y).
 
 - `gt.log.gz` — `ign topic -e -t /world/recovery_corridor/dynamic_pose/info`
   stream (world-frame ground-truth poses, 15 817 recovery_robot samples).
-- `contact.txt` — bumper contact stream; empty (0 bytes) = zero chassis bumper
-  contacts.
+- `contact.txt` — bumper contact stream; empty (0 bytes); zero matching chassis
+  bumper contact events were recorded.
 - `path_landmarks.yaml` — 12 landmarks recorded by the DREAM sampler (the
   physics recorder keeps recording after the camera cut, so this includes the
   return-phase landmarks; it is not the offline forward-only count).

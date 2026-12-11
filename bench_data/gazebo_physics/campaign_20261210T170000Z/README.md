@@ -1,77 +1,73 @@
-# Four-mode Gazebo physics campaign — VALID reproduction (native Ubuntu 22.04)
+# Archived four-mode Gazebo integration campaign (original driver) and Auto-2 settle diagnostic
 
-This directory archives one successful run per Auto mode (1–4) under the
-documented corridor configuration. Unlike the earlier invalid campaign
-(`../campaign_20261210T145000Z`), this reproduction ran on a **native
-Ubuntu 22.04 + ROS 2 Humble + Gazebo Fortress** stack with
-`/usr/bin/python3.10` and the real `recovery_dashboard_gui` (no shim, no
-stub), and it reproduces the manuscript Table 8 corridor endpoints.
+The four run01 recordings are the physics-data source for the revised
+manuscript Table 8. They use the same original driver protocol, with a 0.06 m
+odometry gate. The odometry value is sampled before cleanup and the world value
+is the last recorded ground-truth distance; they are not guaranteed to be
+time-aligned. Auto-2 run01 ended mid-motion. The separate Auto-2 run02_settle
+is a diagnostic, not a replacement Table 8 row. All five archived contact
+files are empty; this supports the statement that no chassis bumper contact
+events were recorded, not a validated collision-free guarantee.
 
-## Results vs Table 8
+The earlier historical Table 8 reported world distances 0.05562/0.05543/0.05546/
+0.05554 m. Its original raw logs are unavailable. Those historical values are
+not the source of the revised Table 8. The archived four-mode campaign and the
+earlier failed reproduction are retained separately; numerical closeness is
+descriptive, not a run-to-run variance estimate.
 
-| Mode | Return odom (m) | Return world (m) | Wall (m) | Obst (m) | contacts |
+## Original-protocol archived results
+
+| Mode | Driver odom (m) | Last GT (m) | Wall (m) | Obst (m) | contacts |
 |---|---|---|---|---|---|
 | Auto 1 | 0.05960 | 0.05537 | 0.269 | 0.294 | 0 |
 | Auto 2 | 0.05994 | 0.00388 | 0.273 | 0.299 | 0 |
 | Auto 3 | 0.05980 | 0.05557 | 0.282 | 0.239 | 0 |
 | Auto 4 | 0.05971 | 0.05548 | 0.283 | 0.251 | 0 |
 
-Manuscript Table 8 world endpoints (Auto 1–4): 0.05562 / 0.05543 / 0.05546 /
-0.05554 m.
+Driver odom is sampled before cleanup following the 0.06 m gate; Last GT is the
+last world-frame pose distance in the archived log, not necessarily at the same
+instant. Auto-2 run01 was still moving at its last GT sample; the separate
+run02_settle diagnostic yielded a stationary final distance of 0.02888 m. The
+wall/obstacle figures here are the odometry-based driver geometry, not the
+offline columns of the manuscript.
 
-Auto 1, 3 and 4 reproduce Table 8 within run-to-run physics variation
-(0.05537 / 0.05557 / 0.05548 vs 0.05562 / 0.05546 / 0.05554 m); the headline
-Auto-4 value 0.05548 m is 0.06 mm from the manuscript 0.05554 m. Auto 2 in this
-particular run returned to a world-frame endpoint of 0.00388 m while its
-odometry read 0.05994 m — a larger odometry-vs-world divergence in the
-adaptive-speed waypoint mode (wheel slip) — so that single cell does not
-reproduce Table 8's 0.05543 m in this run. It is archived as-is, not used to
-overwrite the manuscript value. All four modes completed collision-free
-(`coll=None`) with zero chassis bumper contacts.
+## Auto-2 settle diagnostic (run02_settle)
 
-## Auto-2 settle-corrected re-run (2026-12-11)
+A separate diagnostic re-run with an extended driver termination criterion (six
+wall-clock seconds since the last received nonzero /cmd_vel, with the
+post-trigger timeout extended from 120 s to 210 s) yielded a stationary final
+distance of 0.02888 m in both the odometry and world frames. It is not
+substituted into the common-protocol Table 8 rows. See
+`auto2/run02_settle/README.md`.
 
-The Auto-2 cell above (world 0.00388 m) was later found to be truncated: the
-driver's `2 s + odom < 0.06 m` gate fired while the adaptive-speed waypoint
-controller was still creeping at its 0.02 m/s minimum command, so `gt.log.gz`
-in `auto2/run01` ends mid-motion. A settle-corrected re-run
-(`auto2/run02_settle/`) ends the run only after the recovery controller
-commands zero `/cmd_vel` for 6 s:
-
-| Run | Return odom (m) | Return world (m) | contacts |
-|---|---|---|---|
-| run01 (0.06 m gate) | 0.05994 | 0.00388 (mid-motion) | 0 |
-| run02_settle | 0.02888 | 0.02888 (settled) | 0 |
-
-The settle-corrected final resting position is x = +0.027366 m, y = -0.009237 m
-(distance 0.02888 m), with odometry and world frame agreeing and the last
-simulated second showing zero motion. It is a diagnostic result, not used to
-overwrite the manuscript Table 8 value.
-
-## Environment and the two required fixes (no code change)
+## Environment
 
 - OS: Ubuntu 22.04 (native), Python 3.10.12.
 - ROS 2 Humble (native rclpy), Gazebo Fortress 6.18.
 - Repository commit at run time: `e8916e93882a1ad9e1d7443679a5373505750801`.
 - Driver: `run_headless_auto_test.py` (headless Gazebo + real stack).
 
+Two environment fixes were required on this host (no code change):
+
 1. `python3 -m pip install --user "numpy<2"` — the apt `matplotlib 3.5.1` is
    incompatible with numpy 2.x (`numpy.core.multiarray failed to import`).
 2. `IGN_IP=127.0.0.1 ROS_LOCALHOST_ONLY=1` — the host has a VPN interface
    (`tun1`) and a Docker bridge (`docker0`) that break ignition-transport and
-   DDS topic discovery; Gazebo published topics but the ROS bridge and
-   `ign topic -e` saw 0 topics, so the robot never moved. Forcing loopback
-   discovery fixes it.
+   DDS topic discovery.
 
-Reproduction command:
+Historical reproduction command (for a separate checkout at the execution
+commit; not required to be re-run):
 
+    git worktree add --detach ../DreamRobot-run01 e8916e93882a1ad9e1d7443679a5373505750801
+    # In that revision, follow the original dependency/build instructions.
     IGN_IP=127.0.0.1 ROS_LOCALHOST_ONLY=1 python3 run_headless_auto_test.py
 
 ## Files per run
 
 - `gt.log.gz` — world-frame ground-truth pose stream
   (`/world/recovery_corridor/dynamic_pose/info`).
-- `contact.txt` — bumper contact stream (empty = zero chassis bumper contacts).
+- `contact.txt` — bumper contact stream; empty, so zero matching chassis bumper
+  contact events were recorded (not a validated positive-control capture).
 - `path_landmarks.yaml` — landmarks recorded by the DREAM sampler.
-- `run.log` — raw four-mode driver stdout.
-- `summary.csv` — machine-readable per-mode summary.
+- `summary.csv` — machine-readable per-mode summary at the campaign root
+  (`run.log` is not present in the public campaign archive).

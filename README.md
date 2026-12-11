@@ -251,6 +251,14 @@ the paper:
 
 ### 2.4 FULL check on real Gazebo (headless, slow ~15 min)
 
+> **Version note (Table 8):** `main` now terminates each mode with a settle
+> criterion (extended post-trigger timeout). The manuscript Table 8 corridor
+> endpoints are from the original-protocol execution commit `e8916e9`; the
+> archived campaign is commit `a2a59b1`
+> (`bench_data/gazebo_physics/campaign_20261210T170000Z/`). The `0.060 m` below
+> is the driver's odometry-gate report for that revision, not a general accuracy
+> promise for the current `main`.
+
 This check runs the **entire real ROS 2 system** (headless Gazebo + ROS nodes) to drive
 the robot and return it home. It runs all 4 Auto modes:
 

@@ -207,6 +207,13 @@ python3 benchmark_baselines_gazebo.py --mc
 
 ### 2.4 Kiểm tra ĐẦY ĐỦ trên Gazebo thật (headless, chậm ~15 phút)
 
+> **Ghi chú phiên bản (Bảng 8):** `main` hiện kết thúc mỗi mode bằng tiêu chí
+> settle (timeout sau trigger được kéo dài). Điểm cuối hành lang trong Bảng 8 của
+> bản thảo lấy từ execution commit gốc `e8916e9`; campaign đã lưu trữ là commit
+> `a2a59b1` (`bench_data/gazebo_physics/campaign_20261210T170000Z/`). Giá trị
+> `0.060 m` dưới đây là báo cáo theo gate odometry của driver ở bản đó, không
+> phải lời hứa độ chính xác chung cho `main` hiện tại.
+
 Phép này chạy **toàn bộ hệ thống ROS 2 thật** (Gazebo không giao diện + các node ROS)
 để lái robot và quay về. Chạy cả 4 chế độ Auto:
 
