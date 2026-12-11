@@ -53,6 +53,7 @@ ROBOT_HW = 0.15
 ROBOT_HD = 0.10
 DT = 1.0 / 20.0
 PASS_ERROR = 0.15
+SETTLE_SECONDS = 6.0
 
 
 def norm(a):
@@ -156,11 +157,29 @@ class AutoDriver(Node):
         self.trigger_t = None
         self.completed_t = None
         self.log = []  # (wall_t, x, y, yaw, v_cmd, w_cmd) at 20 Hz
+        self.cmd_v = 0.0
+        self.cmd_w = 0.0
+        self.last_motion_cmd_t = time.time()
 
         self.odom_sub = self.create_subscription(Odometry, "/odom", self.odom_cb, 10)
         self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
+        self.cmd_sub = self.create_subscription(Twist, "/cmd_vel", self.cmd_cb, 10)
         self.trigger_pub = self.create_publisher(Bool, "/camera_failure_trigger", 10)
         self.timer = self.create_timer(DT, self.tick)
+
+    def cmd_cb(self, msg):
+        """Track the last time /cmd_vel commanded a nonzero motion.
+
+        After the camera trigger the recovery_controller owns /cmd_vel; when it
+        finishes it commands zero.  Monitoring that zero-command gap is a more
+        reliable end-of-recovery signal than the odometry distance, which can
+        lag the physical robot when the wheels slip (adaptive-speed waypoint
+        mode).
+        """
+        self.cmd_v = msg.linear.x
+        self.cmd_w = msg.angular.z
+        if abs(msg.linear.x) > 1e-3 or abs(msg.angular.z) > 1e-3:
+            self.last_motion_cmd_t = time.time()
 
     def stop_auto_run(self):
         self.auto_active = False
@@ -220,6 +239,7 @@ class AutoDriver(Node):
             return
         self.triggered = True
         self.trigger_t = time.time()
+        self.last_motion_cmd_t = time.time()
         self.stop_auto_run()
         msg = Bool()
         msg.data = True
@@ -342,10 +362,16 @@ def run_mode(mode, timeout=600, sigma_v=0.0, sigma_w=0.0, yaw_bias_rate=0.0,
                 t_trigger = time.time()
 
             if driver.triggered and t_trigger is not None:
-                if time.time() - t_trigger > 2.0 and math.hypot(x, y) < 0.06:
+                # End the run only after the recovery controller has finished
+                # (zero /cmd_vel) and the robot has stayed stopped for a settle
+                # window.  The old `2 s + odom < 0.06 m` gate could fire while
+                # the adaptive-speed waypoint controller was still creeping at
+                # its 0.02 m/s minimum, truncating the ground-truth log before
+                # the robot reached its final resting position.
+                if time.time() - driver.last_motion_cmd_t >= SETTLE_SECONDS:
                     completed = True
                     break
-                if time.time() - t_trigger > 120.0:
+                if time.time() - t_trigger > 210.0:
                     break
 
         time.sleep(0.2)

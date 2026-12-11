@@ -29,6 +29,25 @@ reproduce Table 8's 0.05543 m in this run. It is archived as-is, not used to
 overwrite the manuscript value. All four modes completed collision-free
 (`coll=None`) with zero chassis bumper contacts.
 
+## Auto-2 settle-corrected re-run (2026-12-11)
+
+The Auto-2 cell above (world 0.00388 m) was later found to be truncated: the
+driver's `2 s + odom < 0.06 m` gate fired while the adaptive-speed waypoint
+controller was still creeping at its 0.02 m/s minimum command, so `gt.log.gz`
+in `auto2/run01` ends mid-motion. A settle-corrected re-run
+(`auto2/run02_settle/`) ends the run only after the recovery controller
+commands zero `/cmd_vel` for 6 s:
+
+| Run | Return odom (m) | Return world (m) | contacts |
+|---|---|---|---|
+| run01 (0.06 m gate) | 0.05994 | 0.00388 (mid-motion) | 0 |
+| run02_settle | 0.02888 | 0.02888 (settled) | 0 |
+
+The settle-corrected final resting position is x = +0.027366 m, y = -0.009237 m
+(distance 0.02888 m), with odometry and world frame agreeing and the last
+simulated second showing zero motion. It is a diagnostic result, not used to
+overwrite the manuscript Table 8 value.
+
 ## Environment and the two required fixes (no code change)
 
 - OS: Ubuntu 22.04 (native), Python 3.10.12.

@@ -3,3 +3,4 @@ auto1/run01,Auto-1,e8916e93882a1ad9e1d7443679a5373505750801,valid_capture,comple
 auto2/run01,Auto-2,e8916e93882a1ad9e1d7443679a5373505750801,valid_capture,completed,0.05994,0.00388,0,valid reproduction; world endpoint diverges from Table 8 (0.05543) in this run
 auto3/run01,Auto-3,e8916e93882a1ad9e1d7443679a5373505750801,valid_capture,completed,0.05980,0.05557,0,valid reproduction (native Ubuntu 22.04)
 auto4/run01,Auto-4,e8916e93882a1ad9e1d7443679a5373505750801,valid_capture,completed,0.05971,0.05548,0,valid reproduction (native Ubuntu 22.04)
+auto2/run02_settle,Auto-2,1199dd1c+settle-patch,valid_capture,completed,0.02888,0.02888,0,settle-corrected re-run; run01 recording ended mid-motion
