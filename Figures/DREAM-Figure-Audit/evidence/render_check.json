@@ -1,6 +1,6 @@
 {
   "world_C_samples": 1695,
-  "dense_transport_rounding_max_units": 5e-07,
+  "dense_transport_rounding_max_units": 0,
   "raw_baseline": 33,
   "raw_DREAM": 3,
   "C_kinematic_return_samples": 2095,
