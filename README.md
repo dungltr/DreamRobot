@@ -176,9 +176,11 @@ python3 dream_theory_check.py
 **Expected result:** a line near the end prints `c ~= 0.01681`, and the values in the
 `(1-linear)/(kW)^2` column are all around `0.0168` (0.01679 → 0.01683).
 
-> The value `c ≈ 0.0168` must match the paper (an earlier version mistakenly wrote
-> `0.0167`, which has been corrected — if you see any document still saying `0.0167`,
-> it is an old version).
+> For the continuous uniformly sampled circular arc in Lemma 1, the leading-order
+> coefficient is c = 1/60 ≈ 0.016667. The numerical check uses 201 endpoint-inclusive
+> samples (200 intervals), giving a finite-sample ratio (1-L)/q² of approximately 0.0168
+> over the tested q values. These results are consistent under their respective sampling
+> conventions; the local approximation is not a uniform geometric-error bound.
 
 ---
 
@@ -203,14 +205,23 @@ python3 run_gazebo_benchmark.py --compare
 **Expected result** (note the last `PE_*_cl` column is always `0.030`):
 
 ```
-[A] ... N_baseline=19 N_dream=2  DR= 89.5%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
+[A] ... N_baseline=9 N_dream=2  DR= 77.8%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
 [B] ... N_baseline=26 N_dream=8  DR= 69.2%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
 [C] ... N_baseline=33 N_dream=3  DR= 90.9%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
 ```
 
-Meaning: DREAM reduces the number of landmarks by 89.5% / 69.2% / 90.9% while the
-**recovery error stays at 0.030 m** (same as baseline). This is the “Landmark count,
-data reduction, and closed-loop recovery error” table in the paper.
+| World | Raw baseline/DREAM | Raw DR | Stored baseline/DREAM | Stored DR (Table 1) |
+|---|---:|---:|---:|---:|
+| A | 9/2 | 77.8% | 11/3 | 72.7% |
+| B | 26/8 | 69.2% | 28/9 | 67.9% |
+| C | 33/3 | 90.9% | 35/4 | 88.6% |
+
+Meaning: `--compare` is the offline comparison on raw sampler counts. Table 1 uses
+boundary-inclusive stored counts under a common seven-field schema. The regularized
+two-rate baseline (yaw deadband 1e-9) and DREAM path+speed produce the raw counts
+above; the earlier unregularized example (A: 19/2, 89.5%) is historical and not the
+manuscript comparison. The approximately 0.03 m stopping distances are clean offline
+replay, not Gazebo world-frame recovery endpoints.
 
 #### 2.3.2 R²_th threshold sweep table
 
@@ -399,7 +410,7 @@ If you see:
 - `benchmark_strategy_comparison.py` — compares the three DREAM strategies (geometry / velocity / speed_error) on the recorded odometry.
 - `benchmark_footprint.py` — measures the DREAM per-update CPU time and memory.
 - `bench_data/odom_A/B/C.csv` — recorded Gazebo odometry data.
-- The paper draft and reviewer/analysis notes (`publish/*.tex`, `publish/*.pdf`, `review/`, `paper/`, `traodoi/`) are kept locally and are not part of this public benchmark repository.
+- The full manuscript LaTeX/PDF drafts are managed separately. Public reproducibility checklists and verification records are available under `paper/` and `publish/`; the benchmark code, data and figure-provenance artifacts are tracked in the repository.
 
 ---
 

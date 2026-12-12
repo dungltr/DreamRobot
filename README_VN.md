@@ -135,8 +135,10 @@ python3 dream_theory_check.py
 **Kết quả mong đợi:** dòng gần cuối in ra `c ~= 0.01681`, và các giá trị cột
 `(1-linear)/(kW)^2` đều nằm quanh `0.0168` (0.01679 → 0.01683).
 
-> Con số `c ≈ 0.0168` này phải khớp với bài báo (trước đây từng viết nhầm `0.0167`,
-> đã sửa lại — nếu bạn thấy tài liệu nào còn ghi `0.0167` thì đó là bản cũ).
+> Với cung tròn lấy mẫu đều liên tục trong Lemma 1, hệ số bậc dẫn đầu là c = 1/60 ≈ 0.016667.
+> Phép kiểm tra số dùng 201 mẫu gồm cả hai đầu (200 khoảng), cho tỷ số mẫu hữu hạn
+> (1-L)/q² xấp xỉ 0.0168 trên các giá trị q đã kiểm tra. Hai kết quả này nhất quán theo
+> quy ước lấy mẫu tương ứng; xấp xỉ cục bộ không phải là chặn sai số hình học đều.
 
 ---
 
@@ -161,14 +163,22 @@ python3 run_gazebo_benchmark.py --compare
 **Kết quả mong đợi** (chú ý cột cuối `PE_*_cl` đều bằng `0.030`):
 
 ```
-[A] ... N_baseline=18 N_dream=2  DR= 88.9%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
-[B] ... N_baseline=10 N_dream=6  DR= 40.0%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
-[C] ... N_baseline=12 N_dream=7  DR= 41.7%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
+[A] ... N_baseline=9 N_dream=2  DR= 77.8%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
+[B] ... N_baseline=26 N_dream=8  DR= 69.2%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
+[C] ... N_baseline=33 N_dream=3  DR= 90.9%  ... PE_base_cl=0.030 m  PE_dream_cl=0.030 m
 ```
 
-Ý nghĩa: DREAM giảm số mốc 88.9% / 40.0% / 41.7% mà **sai số quay về vẫn 0.030 m**
-(giống baseline). Đây chính là bảng “Landmark count, data reduction, and closed-loop
-recovery error” trong bài.
+| World | Raw baseline/DREAM | Raw DR | Stored baseline/DREAM | Stored DR (Table 1) |
+|---|---:|---:|---:|---:|
+| A | 9/2 | 77.8% | 11/3 | 72.7% |
+| B | 26/8 | 69.2% | 28/9 | 67.9% |
+| C | 33/3 | 90.9% | 35/4 | 88.6% |
+
+Ý nghĩa: `--compare` là phép so sánh offline trên số mốc raw của sampler. Bảng 1 dùng
+số mốc stored boundary-inclusive theo schema bảy trường chung. Baseline two-rate đã
+regularized (deadband yaw 1e-9) và DREAM path+speed cho ra các số raw ở trên; ví dụ cũ
+chưa regularized (A: 19/2, 89.5%) là lịch sử, không phải so sánh của bài. Khoảng cách
+dừng ~0.03 m là replay offline sạch, không phải endpoint world-frame của Gazebo.
 
 #### 2.3.2 Bảng quét ngưỡng R²_th
 
@@ -312,7 +322,7 @@ Nếu bạn thấy:
 - `run_gazebo_benchmark.py`, `sweep_r2_threshold.py`, `benchmark_baselines_gazebo.py` — sinh các bảng benchmark.
 - `benchmark_footprint.py` — đo thời gian CPU và bộ nhớ mỗi lần cập nhật DREAM.
 - `bench_data/odom_A/B/C.csv` — dữ liệu odometry Gazebo đã ghi.
-- Bản thảo bài báo và các ghi chú phản biện/phân tích (`publish/*.tex`, `publish/*.pdf`, `review/`, `paper/`, `traodoi/`) được giữ ở máy local, không nằm trong repo benchmark công khai này.
+- Bản thảo LaTeX/PDF đầy đủ được quản lý riêng. Các checklist tái lập và hồ sơ kiểm chứng công khai nằm ở `paper/` và `publish/`; mã nguồn, dữ liệu và artifact figure-provenance của benchmark được track trong repository.
 
 ---
 
