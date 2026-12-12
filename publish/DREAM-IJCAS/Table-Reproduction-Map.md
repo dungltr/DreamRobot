@@ -39,3 +39,12 @@ Distinct roles; do not attribute all measurements to a single commit:
 
 Commands that can regenerate CSVs should be run on a worktree/copy; do not run
 the default recording mode of `run_gazebo_benchmark.py`.
+
+## Clarifications (Revision Guide M1-M4)
+
+- Tables 4-5: boundary-inclusive convention; arc-increment decoder; matched count vs operating point are distinct. Table 5 speed hybrids use the 0.2 s guard.
+- Table 6: `benchmark_mc1_speedprofiles.py` + `mc1_speedprofiles_stats.csv`; 30 noise realizations per profile (5 profiles); fixed-threshold ablation, not matched budget. The `matched_budget_path_only()` helper is not used for the main ablation and is not treated as new evidence.
+- Table 7: per-run CSV; 300 rows (3 worlds x 2 samplers x 50 seeds); Student-t statistics; the CSV-export capability is versioned separately from the historical snapshot (aggregate-only at 84a2798, per-run export at 063810c).
+- Table 8: campaign `20261210T170000Z` (execution e8916e9, archive a2a59b1); `summary.csv` + raw GT; Auto-2 settle diagnostic (1199dd1c+patch) is separate; offline geometry is not pooled with physics columns.
+- Table 10: `benchmark_real_intel_comparison.py` at tag 063810c; intel.clf is outside the repo (checksum in Intel-Table10-Reprocessing.md); the Intel evidence is author reprocessing, independently cross-checked (not an independent re-execution).
+- Fig. 3-5 and S1-S2: linked to the Figure Audit backing CSVs, wrapper status, and committed figure manifests; re-exported PDFs are not claimed byte-identical to the committed set.

@@ -31,7 +31,7 @@ offline tables.
 | `python3 run_gazebo_benchmark.py --compare` | Table `tab:drpe` (DR / PE) |
 | `python3 run_gazebo_benchmark.py --mc --runs 50` | Table `tab:mc` (single-state MC) |
 | `python3 run_gazebo_benchmark.py --ablate` | Table `tab:ablate` + `tab:window_sweep` |
-| `python3 run_gazebo_benchmark.py --noise-robustness --runs 50` | Table `tab:return_noise` (two-state); writes `bench_data/two_state_runs.csv` |
+| `python3 run_gazebo_benchmark.py --noise-robustness --runs 50` | Table `tab:return_noise` (two-state); at historical snapshot `84a2798` aggregate-only, at Git tag `063810c` also exports per-run `bench_data/two_state_runs.csv` |
 | `python3 benchmark_sensitivity.py` | Table `tab:sensitivity` |
 | `python3 benchmark_baselines_gazebo.py --mc --runs 50` | Table `tab:baselines` (incl. segment-error) |
 | `python3 benchmark_baselines_gazebo.py` | Table `tab:baselinesweep` (clean) |
@@ -82,7 +82,7 @@ offline tables.
 - [ ] stop/zero-speed samples do not trigger the temporal channel;
 - [ ] wrapped headings in the sweep-angle trigger;
 - [ ] capped window (m_max / W_cap) drops samples without emitting;
-- [ ] `max_segment_length` emits a safety landmark at exactly `D_max`;
+- [ ] Conditional segment-length flush is checked on eligible windows with `G >= tau` and `s - s_anchor >= D_max`; discrete overshoot and eligibility limits apply. No hard distance, error or safety bound is implied.
 - [ ] chord vs arc decoder (`rb.chord_payload_s_error` vs arc diagnostic).
 
 ## 6. Known gaps
@@ -119,11 +119,31 @@ topic discovery.
 Reproduction command:
 `IGN_IP=127.0.0.1 ROS_LOCALHOST_ONLY=1 python3 run_headless_auto_test.py`.
 
-Results (return odom / return world, in m): Auto 1 0.05960/0.05537, Auto 2
-0.05994/0.00388, Auto 3 0.05980/0.05557, Auto 4 0.05971/0.05548; all
-`coll=None`, zero bumper contacts. Auto 1/3/4 reproduce Table 8 world endpoints
-(0.05562/0.05546/0.05554 m) within run-to-run variation; Auto 4 is 0.06 mm from
-the manuscript 0.05554 m. Auto 2 in this run returned to 0.00388 m (odometry
-0.05994 m), a larger odometry-vs-world divergence that does not reproduce
-Table 8's 0.05543 m cell; it is archived as-is, not used to overwrite the
-manuscript value. Full per-run logs: `bench_data/gazebo_physics/campaign_20261210T170000Z/`.
+### Current manuscript Table 8 and archived corridor campaign
+
+The four original-protocol run01 records in campaign_20261210T170000Z
+(execution e8916e9; immutable archive a2a59b1) are the source of the
+current manuscript Table 8 physics columns. Driver odometry / last
+world-frame distances (m) are:
+
+| Mode | Driver odom | Last GT |
+|---|---:|---:|
+| Auto-1 | 0.05960 | 0.05537 |
+| Auto-2 | 0.05994 | 0.00388 |
+| Auto-3 | 0.05980 | 0.05557 |
+| Auto-4 | 0.05971 | 0.05548 |
+
+The Auto-2 run01 last GT sample is mid-motion, not a stationary
+endpoint. The separate Auto-2 run02_settle diagnostic (1199dd1c plus
+archived driver patch) reports 0.02888 m in both the driver report and
+the last GT pose; it is not substituted for the common-protocol row.
+The driver and GT timestamps are not guaranteed to coincide. No
+chassis bumper contact events were recorded in the archived contact
+files; this is not a certified collision-free recovery result.
+
+The earlier Table 8 values (0.05562, 0.05543, 0.05546, 0.05554 m) are
+historical and are not pooled with these records. The earlier invalid
+campaign remains a separate historical record. The current Table 8
+landmark counts and geometric clearances come from a separate offline
+protocol. Figure 5 plots recorded Auto-4 run01 world-frame poses;
+maximum x is not an identified vision-loss timestamp.
