@@ -166,7 +166,7 @@ from different data sources.)
 ### 2.2 THEORY check: the scaling law (no robot needed)
 
 This check confirms the mathematical formula in the paper
-(`L ≈ 1 − c(κW)²`, `c ≈ 0.0168`).
+(`L ≈ 1 − c(κW)²`, finite-sample `c ≈ 0.0168`; continuous limit `c = 1/60 ≈ 0.016667`).
 
 ```bash
 cd ~/codewhale_recoveryRobotDREAM
@@ -373,7 +373,7 @@ then use a VNC client to connect to `machine_address:5900`.
 |---|---|---|
 | DR / recovery-error table (3 worlds, raw sampler-output) | `python3 run_gazebo_benchmark.py --compare` | DR `77.8/69.2/90.9%`, PE `0.030 m` |
 | R²_th threshold sweep table | `python3 sweep_r2_threshold.py` | PE `0.030 m` (except `inf`) |
-| Theory table (c ≈ 0.0168) | `python3 dream_theory_check.py` | `c ~= 0.0168` |
+| Theory table (finite-sample c ≈ 0.0168; continuous limit 1/60) | `python3 dream_theory_check.py` | `c ~= 0.0168` (finite-sample) |
 | Monte-Carlo table | `run_gazebo_benchmark.py --mc ...` | PE `0.030±0.000 m` |
 | Ablation table | `run_gazebo_benchmark.py ... --ablate` | PE `0.030` (except `inf`) |
 | 5-method comparison table | `python3 benchmark_baselines_gazebo.py --mc` | N / path_max as in 2.3.4 |

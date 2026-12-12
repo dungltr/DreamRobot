@@ -125,7 +125,7 @@ hình offline nên là `0.030 m` — cả hai đều là quay về chính xác, 
 
 ### 2.2 Kiểm tra LÝ THUYẾT: định luật tỉ lệ (không cần robot)
 
-Phép này xác nhận công thức toán học trong bài báo (`L ≈ 1 − c(κW)²`, `c ≈ 0.0168`).
+Phép này xác nhận công thức toán học trong bài báo (`L ≈ 1 − c(κW)²`, `c ≈ 0.0168` theo mẫu hữu hạn; giới hạn liên tục `c = 1/60 ≈ 0.016667`).
 
 ```bash
 cd ~/codewhale_recoveryRobotDREAM
@@ -287,7 +287,7 @@ rồi dùng VNC client kết nối tới `địa_chỉ_máy:5900`.
 |---|---|---|
 | Bảng DR / sai số quay về (3 thế giới) | `python3 run_gazebo_benchmark.py --compare` | DR `88.9/40.0/41.7%`, PE `0.030 m` |
 | Bảng quét ngưỡng R²_th | `python3 sweep_r2_threshold.py` | PE `0.030 m` (trừ `inf`) |
-| Bảng lý thuyết (c ≈ 0.0168) | `python3 dream_theory_check.py` | `c ~= 0.0168` |
+| Bảng lý thuyết (c ≈ 0.0168 mẫu hữu hạn; giới hạn liên tục 1/60) | `python3 dream_theory_check.py` | `c ~= 0.0168` (mẫu hữu hạn) |
 | Bảng Monte-Carlo | `run_gazebo_benchmark.py --mc ...` | PE `0.030±0.000 m` |
 | Bảng ablation | `run_gazebo_benchmark.py ... --ablate` | PE `0.030` (trừ `inf`) |
 | Bảng so sánh 5 phương pháp | `python3 benchmark_baselines_gazebo.py --mc` | N / path_max như mục 2.3.4 |
