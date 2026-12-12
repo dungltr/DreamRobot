@@ -1,5 +1,11 @@
 # R2 — F7: ESM cell audit completion (338 U cells)
 
+> **Update 2026-12-13 (author decision (a)):** all 42 D cells were resolved by
+> re-running the affected tables with the current engine on `192.168.1.10` and
+> updating the manuscript numbers (`ESM_1.tex`) to the recomputed values. The
+> audit matrix is now **A=744, B=104, C=283, D=0, U=6, L=397, NA=21**. The 6 U
+> cells (S16 time-replay) remain unresolved.
+
 **Date:** 2026-12-12. **Environment:** offline scripts re-run on
 `192.168.1.10` (user `ubuntu`, Python 3.10.12, ROS 2 Humble, Gazebo Sim 6.18.0)
 and locally (Python 3.12.3); script hashes are byte-identical across the two

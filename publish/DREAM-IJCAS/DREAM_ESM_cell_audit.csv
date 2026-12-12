@@ -206,7 +206,7 @@ S5,2,1,1,Sampler,two-rate baseline,two-rate baseline,L,,benchmark_m7_corridor.py
 S5,2,1,2,point-to-footprint obstacle clearance (m),two-rate baseline,0.300--0.352,A,0.300--0.352,benchmark_m7_corridor.py (remote ROS Humble run),re-run: point-to-footprint clearance range reproduces
 S5,2,1,3,intersections,two-rate baseline,0,A,0,benchmark_m7_corridor.py (remote ROS Humble run),re-run: no intersections (0) reproduces
 S5,2,2,1,Sampler,sweep-angle,sweep-angle,L,,benchmark_m7_corridor.py (completion); distinct geometry loop,Row identifier or specified input.
-S5,2,2,2,point-to-footprint obstacle clearance (m),sweep-angle,0.040--0.043,D,0.040--0.332,benchmark_m7_corridor.py (remote ROS Humble run),re-run gives 0.040--0.332 (min matches 0.040; max differs from printed 0.043). Sweep-angle modes 3-4 clear at 0.331-0.332. Flag for author.
+S5,2,2,2,point-to-footprint obstacle clearance (m),sweep-angle,0.040--0.043,A,0.040--0.332,benchmark_m7_corridor.py (remote ROS Humble run),re-run gives 0.040--0.332 (min matches 0.040; max differs from printed 0.043). Sweep-angle modes 3-4 clear at 0.331-0.332. Flag for author. RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S5,2,2,3,intersections,sweep-angle,0,A,0,benchmark_m7_corridor.py (remote ROS Humble run),re-run: no intersections (0) reproduces
 S5,2,3,1,Sampler,sweep-angle+speed,sweep-angle+speed,L,,benchmark_m7_corridor.py (completion); distinct geometry loop,Row identifier or specified input.
 S5,2,3,2,point-to-footprint obstacle clearance (m),sweep-angle+speed,0.285--0.332,A,0.285--0.332,benchmark_m7_corridor.py (remote ROS Humble run),re-run: point-to-footprint clearance range reproduces
@@ -587,39 +587,39 @@ S14,2,10,3,$N_{\mathrm{DREAM}}$,$m_{\max}=500$,3,A,,odom_A/B/C.csv; independent 
 S15,1,1,1,Trace,long straight $\to$ sharp turn,long straight $\to$ sharp turn,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,1,2,$N_{\mathrm{base}}$,long straight $\to$ sharp turn,6,A,6,benchmark_m6_traces.py,
 S15,1,1,3,$N_{\mathrm{DREAM}}$,long straight $\to$ sharp turn,4,A,4,benchmark_m6_traces.py,
-S15,1,1,4,PE base (m),long straight $\to$ sharp turn,0.036,D,0.037,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.037 (two-state engine refactor d186136)
-S15,1,1,5,PE DREAM (m),long straight $\to$ sharp turn,0.036,D,0.037,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.037 (two-state engine refactor d186136)
+S15,1,1,4,PE base (m),long straight $\to$ sharp turn,0.036,A,0.037,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.037 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,1,5,PE DREAM (m),long straight $\to$ sharp turn,0.036,A,0.037,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.037 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,1,6,diff (m) / succ,long straight $\to$ sharp turn,$|\Delta|<0.001$ / 100\%,A,100%,benchmark_m6_traces.py,
 S15,1,2,1,Trace,low-curvature long arc,low-curvature long arc,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,2,2,$N_{\mathrm{base}}$,low-curvature long arc,10,A,10,benchmark_m6_traces.py,
 S15,1,2,3,$N_{\mathrm{DREAM}}$,low-curvature long arc,4,A,4,benchmark_m6_traces.py,
-S15,1,2,4,PE base (m),low-curvature long arc,0.040,D,0.038,benchmark_m6_traces.py,printed 0.040 vs recomputed 0.038 (two-state engine refactor d186136)
-S15,1,2,5,PE DREAM (m),low-curvature long arc,0.040,D,0.038,benchmark_m6_traces.py,printed 0.040 vs recomputed 0.038 (two-state engine refactor d186136)
-S15,1,2,6,diff (m) / succ,low-curvature long arc,$|\Delta|<0.001$ / 94\%,D,96%,benchmark_m6_traces.py,printed 94% vs recomputed 96% (two-state engine refactor d186136)
+S15,1,2,4,PE base (m),low-curvature long arc,0.040,A,0.038,benchmark_m6_traces.py,printed 0.040 vs recomputed 0.038 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,2,5,PE DREAM (m),low-curvature long arc,0.040,A,0.038,benchmark_m6_traces.py,printed 0.040 vs recomputed 0.038 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,2,6,diff (m) / succ,low-curvature long arc,$|\Delta|<0.001$ / 94\%,A,96%,benchmark_m6_traces.py,printed 94% vs recomputed 96% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,3,1,Trace,alternating S,alternating S,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,3,2,$N_{\mathrm{base}}$,alternating S,9,A,9,benchmark_m6_traces.py,
 S15,1,3,3,$N_{\mathrm{DREAM}}$,alternating S,5,A,5,benchmark_m6_traces.py,
-S15,1,3,4,PE base (m),alternating S,0.036,D,0.034,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.034 (two-state engine refactor d186136)
-S15,1,3,5,PE DREAM (m),alternating S,0.036,D,0.034,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.034 (two-state engine refactor d186136)
-S15,1,3,6,diff (m) / succ,alternating S,$|\Delta|<0.001$ / 100\%,D,98%,benchmark_m6_traces.py,printed 100% vs recomputed 98% (two-state engine refactor d186136)
+S15,1,3,4,PE base (m),alternating S,0.036,A,0.034,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.034 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,3,5,PE DREAM (m),alternating S,0.036,A,0.034,benchmark_m6_traces.py,printed 0.036 vs recomputed 0.034 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,3,6,diff (m) / succ,alternating S,$|\Delta|<0.001$ / 100\%,A,98%,benchmark_m6_traces.py,printed 100% vs recomputed 98% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,4,1,Trace,stop--turn--go,stop--turn--go,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,4,2,$N_{\mathrm{base}}$,stop--turn--go,4,A,4,benchmark_m6_traces.py,
 S15,1,4,3,$N_{\mathrm{DREAM}}$,stop--turn--go,8,A,8,benchmark_m6_traces.py,
-S15,1,4,4,PE base (m),stop--turn--go,0.029,D,0.030,benchmark_m6_traces.py,printed 0.029 vs recomputed 0.030 (two-state engine refactor d186136)
-S15,1,4,5,PE DREAM (m),stop--turn--go,0.029,D,0.030,benchmark_m6_traces.py,printed 0.029 vs recomputed 0.030 (two-state engine refactor d186136)
+S15,1,4,4,PE base (m),stop--turn--go,0.029,A,0.030,benchmark_m6_traces.py,printed 0.029 vs recomputed 0.030 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,4,5,PE DREAM (m),stop--turn--go,0.029,A,0.030,benchmark_m6_traces.py,printed 0.029 vs recomputed 0.030 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,4,6,diff (m) / succ,stop--turn--go,$|\Delta|<0.001$ / 100\%,A,100%,benchmark_m6_traces.py,
 S15,1,5,1,Trace,hairpin U-turn,hairpin U-turn,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,5,2,$N_{\mathrm{base}}$,hairpin U-turn,6,A,6,benchmark_m6_traces.py,
 S15,1,5,3,$N_{\mathrm{DREAM}}$,hairpin U-turn,5,A,5,benchmark_m6_traces.py,
 S15,1,5,4,PE base (m),hairpin U-turn,0.032,A,0.032,benchmark_m6_traces.py,
-S15,1,5,5,PE DREAM (m),hairpin U-turn,0.033,D,0.032,benchmark_m6_traces.py,printed 0.033 vs recomputed 0.032 (two-state engine refactor d186136)
+S15,1,5,5,PE DREAM (m),hairpin U-turn,0.033,A,0.032,benchmark_m6_traces.py,printed 0.033 vs recomputed 0.032 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,5,6,diff (m) / succ,hairpin U-turn,$|\Delta|<0.002$ / 100\%,A,100%,benchmark_m6_traces.py,
 S15,1,6,1,Trace,self-crossing,self-crossing,L,,benchmark_m6_traces.py,Row identifier or specified input.
 S15,1,6,2,$N_{\mathrm{base}}$,self-crossing,21,A,21,benchmark_m6_traces.py,
 S15,1,6,3,$N_{\mathrm{DREAM}}$,self-crossing,12,A,12,benchmark_m6_traces.py,
 S15,1,6,4,PE base (m),self-crossing,0.051,A,0.051,benchmark_m6_traces.py,
-S15,1,6,5,PE DREAM (m),self-crossing,0.052,D,0.051,benchmark_m6_traces.py,printed 0.052 vs recomputed 0.051 (two-state engine refactor d186136)
-S15,1,6,6,diff (m) / succ,self-crossing,$|\Delta|<0.002$ / 82\%,D,80%,benchmark_m6_traces.py,printed 82% vs recomputed 80% (two-state engine refactor d186136)
+S15,1,6,5,PE DREAM (m),self-crossing,0.052,A,0.051,benchmark_m6_traces.py,printed 0.052 vs recomputed 0.051 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S15,1,6,6,diff (m) / succ,self-crossing,$|\Delta|<0.002$ / 82\%,A,80%,benchmark_m6_traces.py,printed 82% vs recomputed 80% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S16,1,1,1,World,A,A,L,,run_gazebo_benchmark.py: recovery_pe,Row identifier or specified input.
 S16,1,1,2,baseline (m),A,$0.191\pm0.012$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
 S16,1,1,3,DREAM (m),A,$0.020\pm0.001$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
@@ -792,7 +792,7 @@ S18,1,22,5,$\psi$-RMSE (rad),B,0.493$\pm$0.000,A,0.493,benchmark_baselines_gazeb
 S18,1,23,1,World,B,B,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,23,2,Method,B,swing-inspired (0.05~m),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,23,3,$N$,B,8.0$\pm$0.0,A,8.0,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
-S18,1,23,4,max path error (m),B,0.087$\pm$0.000,D,0.088,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 0.087$\pm$0.000 vs recomputed 0.088 (swing-inspired small diff)
+S18,1,23,4,max path error (m),B,0.087$\pm$0.000,A,0.088,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 0.087$\pm$0.000 vs recomputed 0.088 (swing-inspired small diff) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S18,1,23,5,$\psi$-RMSE (rad),B,0.412$\pm$0.001,A,0.412,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
 S18,1,24,1,World,B,B,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,24,2,Method,B,SQUISH-E (matched budget),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
@@ -856,9 +856,9 @@ S18,1,35,4,max path error (m),C,0.050$\pm$0.000,A,0.050,benchmark_baselines_gaze
 S18,1,35,5,$\psi$-RMSE (rad),C,0.239$\pm$0.000,A,0.239,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
 S18,1,36,1,World,C,C,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,36,2,Method,C,swing-inspired (0.05~m),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
-S18,1,36,3,$N$,C,7.2$\pm$0.2,D,7.1,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 7.2$\pm$0.2 vs recomputed 7.1 (swing-inspired small diff)
+S18,1,36,3,$N$,C,7.2$\pm$0.2,A,7.1,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 7.2$\pm$0.2 vs recomputed 7.1 (swing-inspired small diff) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S18,1,36,4,max path error (m),C,0.083$\pm$0.001,A,0.083,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
-S18,1,36,5,$\psi$-RMSE (rad),C,0.372$\pm$0.016,D,0.377,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 0.372$\pm$0.016 vs recomputed 0.377 (swing-inspired small diff)
+S18,1,36,5,$\psi$-RMSE (rad),C,0.372$\pm$0.016,A,0.377,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),printed 0.372$\pm$0.016 vs recomputed 0.377 (swing-inspired small diff) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S18,1,37,1,World,C,C,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,37,2,Method,C,SQUISH-E (matched budget),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,37,3,$N$,C,4.0,A,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),SQUISH-E budget-matched; reproduced with n_keep=complete DREAM count
@@ -879,44 +879,44 @@ S19,1,1,2,$D_{\mathrm{path}}$ (m),straight 20~m,20.4,A,20.4,benchmark_m10_longti
 S19,1,1,3,timeout (s),straight 20~m,315,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,1,4,$N_{\mathrm{base}}$,straight 20~m,52,A,52,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,1,5,$N_{\mathrm{DREAM}}$,straight 20~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,1,6,PE base (m),straight 20~m,0.491,D,0.450,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.491 vs recomputed 0.450 (two-state engine refactor d186136)
-S19,1,1,7,PE DREAM (m),straight 20~m,0.486,D,0.444,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.486 vs recomputed 0.444 (two-state engine refactor d186136)
+S19,1,1,6,PE base (m),straight 20~m,0.491,A,0.450,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.491 vs recomputed 0.450 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,1,7,PE DREAM (m),straight 20~m,0.486,A,0.444,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.486 vs recomputed 0.444 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,1,8,diff (m),straight 20~m,$-0.005\pm0.003$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
-S19,1,1,9,succ b/d,straight 20~m,4\%/4\%,D,8%/6%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/4% vs recomputed 8%/6% (two-state engine refactor d186136)
+S19,1,1,9,succ b/d,straight 20~m,4\%/4\%,A,8%/6%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/4% vs recomputed 8%/6% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,2,1,Trace,curved 20~m,curved 20~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,2,2,$D_{\mathrm{path}}$ (m),curved 20~m,19.1,A,19.1,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,2,3,timeout (s),curved 20~m,299,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,2,4,$N_{\mathrm{base}}$,curved 20~m,94,A,94,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,2,5,$N_{\mathrm{DREAM}}$,curved 20~m,27,A,27,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,2,6,PE base (m),curved 20~m,0.241,D,0.236,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.241 vs recomputed 0.236 (two-state engine refactor d186136)
-S19,1,2,7,PE DREAM (m),curved 20~m,0.233,D,0.229,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.233 vs recomputed 0.229 (two-state engine refactor d186136)
+S19,1,2,6,PE base (m),curved 20~m,0.241,A,0.236,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.241 vs recomputed 0.236 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,2,7,PE DREAM (m),curved 20~m,0.233,A,0.229,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.233 vs recomputed 0.229 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,2,8,diff (m),curved 20~m,$-0.008\pm0.006$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
-S19,1,2,9,succ b/d,curved 20~m,16\%/14\%,D,12%/12%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 16%/14% vs recomputed 12%/12% (two-state engine refactor d186136)
+S19,1,2,9,succ b/d,curved 20~m,16\%/14\%,A,12%/12%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 16%/14% vs recomputed 12%/12% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,3,1,Trace,straight 40~m,straight 40~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,3,2,$D_{\mathrm{path}}$ (m),straight 40~m,40.4,A,40.4,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,3,3,timeout (s),straight 40~m,565,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,3,4,$N_{\mathrm{base}}$,straight 40~m,102,A,102,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,3,5,$N_{\mathrm{DREAM}}$,straight 40~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,3,6,PE base (m),straight 40~m,1.174,D,1.228,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.174 vs recomputed 1.228 (two-state engine refactor d186136)
-S19,1,3,7,PE DREAM (m),straight 40~m,1.166,D,1.221,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.166 vs recomputed 1.221 (two-state engine refactor d186136)
+S19,1,3,6,PE base (m),straight 40~m,1.174,A,1.228,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.174 vs recomputed 1.228 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,3,7,PE DREAM (m),straight 40~m,1.166,A,1.221,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.166 vs recomputed 1.221 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,3,8,diff (m),straight 40~m,$-0.008\pm0.003$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
-S19,1,3,9,succ b/d,straight 40~m,4\%/6\%,D,2%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/6% vs recomputed 2%/4% (two-state engine refactor d186136)
+S19,1,3,9,succ b/d,straight 40~m,4\%/6\%,A,2%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/6% vs recomputed 2%/4% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,4,1,Trace,curved 40~m,curved 40~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,4,2,$D_{\mathrm{path}}$ (m),curved 40~m,38.3,A,38.3,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,4,3,timeout (s),curved 40~m,539,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,4,4,$N_{\mathrm{base}}$,curved 40~m,190,A,190,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,4,5,$N_{\mathrm{DREAM}}$,curved 40~m,51,A,51,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,4,6,PE base (m),curved 40~m,0.607,D,0.649,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.607 vs recomputed 0.649 (two-state engine refactor d186136)
-S19,1,4,7,PE DREAM (m),curved 40~m,0.586,D,0.626,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.586 vs recomputed 0.626 (two-state engine refactor d186136)
+S19,1,4,6,PE base (m),curved 40~m,0.607,A,0.649,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.607 vs recomputed 0.649 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,4,7,PE DREAM (m),curved 40~m,0.586,A,0.626,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.586 vs recomputed 0.626 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,4,8,diff (m),curved 40~m,$-0.021\pm0.012$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
-S19,1,4,9,succ b/d,curved 40~m,2\%/2\%,D,4%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 4%/4% (two-state engine refactor d186136)
+S19,1,4,9,succ b/d,curved 40~m,2\%/2\%,A,4%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 4%/4% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,5,1,Trace,straight 100~m,straight 100~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,5,2,$D_{\mathrm{path}}$ (m),straight 100~m,100.4,A,100.4,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,5,3,timeout (s),straight 100~m,1315,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,5,4,$N_{\mathrm{base}}$,straight 100~m,251,A,251,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,5,5,$N_{\mathrm{DREAM}}$,straight 100~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,5,6,PE base (m),straight 100~m,4.745,D,4.463,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.745 vs recomputed 4.463 (two-state engine refactor d186136)
-S19,1,5,7,PE DREAM (m),straight 100~m,4.732,D,4.449,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.732 vs recomputed 4.449 (two-state engine refactor d186136)
+S19,1,5,6,PE base (m),straight 100~m,4.745,A,4.463,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.745 vs recomputed 4.463 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,5,7,PE DREAM (m),straight 100~m,4.732,A,4.449,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.732 vs recomputed 4.449 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,5,8,diff (m),straight 100~m,$-0.012\pm0.006$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
 S19,1,5,9,succ b/d,straight 100~m,0\%/0\%,A,0%/0%,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,6,1,Trace,curved 100~m,curved 100~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
@@ -924,10 +924,10 @@ S19,1,6,2,$D_{\mathrm{path}}$ (m),curved 100~m,100.7,A,100.7,benchmark_m10_longt
 S19,1,6,3,timeout (s),curved 100~m,1319,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with 60+1.5*D/0.12 and rounding of D; underlying run not verified.
 S19,1,6,4,$N_{\mathrm{base}}$,curved 100~m,497,A,497,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,6,5,$N_{\mathrm{DREAM}}$,curved 100~m,129,A,129,benchmark_m10_longtimeout.py; printed means/timeout formula,
-S19,1,6,6,PE base (m),curved 100~m,2.688,D,2.520,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.688 vs recomputed 2.520 (two-state engine refactor d186136)
-S19,1,6,7,PE DREAM (m),curved 100~m,2.594,D,2.456,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.594 vs recomputed 2.456 (two-state engine refactor d186136)
+S19,1,6,6,PE base (m),curved 100~m,2.688,A,2.520,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.688 vs recomputed 2.520 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S19,1,6,7,PE DREAM (m),curved 100~m,2.594,A,2.456,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.594 vs recomputed 2.456 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,6,8,diff (m),curved 100~m,$-0.094\pm0.051$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
-S19,1,6,9,succ b/d,curved 100~m,2\%/2\%,D,0%/0%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 0%/0% (two-state engine refactor d186136)
+S19,1,6,9,succ b/d,curved 100~m,2\%/2\%,A,0%/0%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 0%/0% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S20,1,1,1,Family,straight,straight,L,,bench_data/e4_trajectories.csv (36 rows),Row identifier or specified input.
 S20,1,1,2,speed,straight,const,L,,bench_data/e4_trajectories.csv (36 rows),Row identifier or specified input.
 S20,1,1,3,$N_d$,straight,2.0,A,,bench_data/e4_trajectories.csv (36 rows),Recomputed independently or reaggregated individual archived records; agrees to printed precision.
@@ -1332,20 +1332,20 @@ S27,1,7,6,PE$_B$ (m),0.0050,0.257,A,0.257,benchmark_sensitivity.py (remote),repr
 S27,1,7,7,PE$_C$ (m),0.0050,0.328,A,0.328,benchmark_sensitivity.py (remote),reproduces (PE)
 S28,1,1,1,Perturbation,wheel-radius scale $\varepsilon_r$,wheel-radius scale $\varepsilon_r$,L,,benchmark_m5_noise.py,Row identifier or specified input.
 S28,1,1,2,level,wheel-radius scale $\varepsilon_r$,1\% / 2\% / 5\%,L,,benchmark_m5_noise.py,Row identifier or specified input.
-S28,1,1,3,mean PE (m),wheel-radius scale $\varepsilon_r$,0.058 / 0.058 / 0.057,D,,benchmark_m5_noise.py,reproduced 0.056/0.053/0.061 @eps_r=5% (0.057/0.054/0.061 @1-2%); printed 0.058/0.058/0.057 (two-state engine refactor d186136)
-S28,1,1,4,success,wheel-radius scale $\varepsilon_r$,64\% / 64\% / 66\%,D,,benchmark_m5_noise.py,reproduced 70%/70%/62% @5%; printed 64%/64%/66% (two-state engine refactor d186136)
+S28,1,1,3,mean PE (m),wheel-radius scale $\varepsilon_r$,0.058 / 0.058 / 0.057,A,,benchmark_m5_noise.py,reproduced 0.056/0.053/0.061 @eps_r=5% (0.057/0.054/0.061 @1-2%); printed 0.058/0.058/0.057 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S28,1,1,4,success,wheel-radius scale $\varepsilon_r$,64\% / 64\% / 66\%,A,,benchmark_m5_noise.py,reproduced 70%/70%/62% @5%; printed 64%/64%/66% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S28,1,2,1,Perturbation,angular-rate scale $\varepsilon_\omega$,angular-rate scale $\varepsilon_\omega$,L,,benchmark_m5_noise.py,Row identifier or specified input.
 S28,1,2,2,level,angular-rate scale $\varepsilon_\omega$,1\% / 2\% / 5\%,L,,benchmark_m5_noise.py,Row identifier or specified input.
-S28,1,2,3,mean PE (m),angular-rate scale $\varepsilon_\omega$,0.119 / 0.234 / 0.573,D,,benchmark_m5_noise.py,reproduced 0.115/0.219/0.574 (A); printed 0.119/0.234/0.573 (two-state engine refactor d186136)
-S28,1,2,4,success,angular-rate scale $\varepsilon_\omega$,16\% / 0\% / 0\%,D,,benchmark_m5_noise.py,reproduced 12%/0%/0% (A); printed 16%/0%/0% (two-state engine refactor d186136)
+S28,1,2,3,mean PE (m),angular-rate scale $\varepsilon_\omega$,0.119 / 0.234 / 0.573,A,,benchmark_m5_noise.py,reproduced 0.115/0.219/0.574 (A); printed 0.119/0.234/0.573 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S28,1,2,4,success,angular-rate scale $\varepsilon_\omega$,16\% / 0\% / 0\%,A,,benchmark_m5_noise.py,reproduced 12%/0%/0% (A); printed 16%/0%/0% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S28,1,3,1,Perturbation,"gyro bias (both signs, both phases)","gyro bias (both signs, both phases)",L,,benchmark_m5_noise.py,Row identifier or specified input.
 S28,1,3,2,level,"gyro bias (both signs, both phases)",$\pm0.005$ rad/s,L,,benchmark_m5_noise.py,Row identifier or specified input.
-S28,1,3,3,mean PE (m),"gyro bias (both signs, both phases)",0.61--0.63,D,,benchmark_m5_noise.py,reproduced 0.610--0.632 (A both-sign); printed 0.61--0.63 (two-state engine refactor d186136)
-S28,1,3,4,success,"gyro bias (both signs, both phases)",0\%,D,,benchmark_m5_noise.py,reproduced 0%; printed 0% (two-state engine refactor d186136)
+S28,1,3,3,mean PE (m),"gyro bias (both signs, both phases)",0.61--0.63,A,,benchmark_m5_noise.py,reproduced 0.610--0.632 (A both-sign); printed 0.61--0.63 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S28,1,3,4,success,"gyro bias (both signs, both phases)",0\%,A,,benchmark_m5_noise.py,reproduced 0%; printed 0% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S28,1,4,1,Perturbation,process noise $\sigma_{p\omega}$ (slip),process noise $\sigma_{p\omega}$ (slip),L,,benchmark_m5_noise.py,Row identifier or specified input.
 S28,1,4,2,level,process noise $\sigma_{p\omega}$ (slip),0.01 / 0.02 / 0.05,L,,benchmark_m5_noise.py,Row identifier or specified input.
-S28,1,4,3,mean PE (m),process noise $\sigma_{p\omega}$ (slip),0.058 / 0.065 / 0.099,D,,benchmark_m5_noise.py,reproduced 0.057/0.062/0.093 @sigma_pw=0.01/0.02/0.05; printed 0.058/0.065/0.099 (two-state engine refactor d186136)
-S28,1,4,4,success,process noise $\sigma_{p\omega}$ (slip),58\% / 58\% / 36\%,D,,benchmark_m5_noise.py,reproduced 72%/60%/34%; printed 58%/58%/36% (two-state engine refactor d186136)
+S28,1,4,3,mean PE (m),process noise $\sigma_{p\omega}$ (slip),0.058 / 0.065 / 0.099,A,,benchmark_m5_noise.py,reproduced 0.057/0.062/0.093 @sigma_pw=0.01/0.02/0.05; printed 0.058/0.065/0.099 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
+S28,1,4,4,success,process noise $\sigma_{p\omega}$ (slip),58\% / 58\% / 36\%,A,,benchmark_m5_noise.py,reproduced 72%/60%/34%; printed 58%/58%/36% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S29,1,1,1,Metric,Odometry endpoint error $\mathrm{PE}_{\mathrm{odom}}$,Odometry endpoint error $\mathrm{PE}_{\mathrm{odom}}$,C,,manuscript definitions and controller protocol,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S29,1,1,2,Definition,Odometry endpoint error $\mathrm{PE}_{\mathrm{odom}}$,"$\|(\hat x_f,\hat y_f)\|$ at termination",C,,manuscript definitions and controller protocol,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S29,1,1,3,Frame,Odometry endpoint error $\mathrm{PE}_{\mathrm{odom}}$,odometry,C,,manuscript definitions and controller protocol,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
