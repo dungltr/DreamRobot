@@ -7,7 +7,7 @@
 
 **Output.** `Temporal-Maxima-Audit.csv` (56 rows) contains the per-trace maxima and interval bounds.
 
-## Table 9 (main) findings
+## Hybrid speed-row findings (main Tables 4/5)
 
 On Worlds B and C, the four speed-augmented geometric triggers share the same first retained interval `(left=0, right=5)`:
 
@@ -20,7 +20,7 @@ On Worlds B and C, the four speed-augmented geometric triggers share the same fi
 
 The identical values are therefore the same per-trace maximum located in the same shared first interval (the start landmark to the first retained non-start sample at retained index 5), not a coincidence of rounded display and not evidence of identical full waypoint sets. DREAM path+speed has a different first interval `(0, 10)` and different maxima (0.003918021801 m / 0.092330970167 m/s on B), as expected. Because no per-channel event log was used, index 5 is described only as the first retained non-start sample, not as an event triggered by a specific channel.
 
-**Historical note (review 0758ff1):** the four speed-augmented geometric rows (`sweep-angle+speed`, `sweep-abs+speed`, `segment-error+speed`, `OPW-TR+speed`) in `Temporal-Maxima-Audit.csv` were computed at snapshot `84a2798` before the 0.2~s minimum-interval spacing guard of the current release was introduced. Their values (e.g. first-interval $e_s = 0.001158833$~m on World~B) are therefore historical and do not match the current-release Table 9 numbers, which use the 0.2~s spacing. They are retained as a historical record, not as the current Table 9 source.
+**Historical note (review 0758ff1):** the four speed-augmented geometric rows (`sweep-angle+speed`, `sweep-abs+speed`, `segment-error+speed`, `OPW-TR+speed`) in `Temporal-Maxima-Audit.csv` were computed at snapshot `84a2798` before the 0.2~s minimum-interval spacing guard of the current release was introduced. Their values (e.g. first-interval $e_s = 0.001158833$~m on World~B) are therefore historical and do not match the current-release hybrid numbers, which use the 0.2~s spacing. They are retained as a historical record, not as the current hybrid-table source.
 
 ## Table S20 (ESM) findings — oscillatory regime, per realization
 
@@ -57,4 +57,4 @@ So `0.070 m` is the arithmetic mean of three identical per-trace maxima `0.07039
 
 - P0-8 evidence is now recorded at the trace/realization level with argmax and enclosing interval.
 - No event-source attribution is inferred (no per-channel event log was used).
-- The published rounded values (0.0012 m / 0.053 m/s, 0.070 m / 0.052 m) are consistent with these full-precision per-trace maxima and their family means.
+- The rounded values (0.0012 m / 0.053 m/s, 0.070 m / 0.052 m) are historical: they refer to the pre-spacing snapshot `84a2798` above, not the current-release hybrid values (which use the 0.2 s spacing), so they must not be cited as current published numbers.
