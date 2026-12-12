@@ -19,7 +19,7 @@ revision reviews (0758ff1 → 5369ca4 → 5d48ff9 → V2). Verification levels:
 | 7 (two-state noise) | `two_state_runs.csv`; paired seed aggregation, Student-t t(49)=2.0096 | paired C −0.2 ±1.9 mm; A +0.0 ±0.1 mm; B −0.5 ±0.3 mm | recomputed (300 rows) |
 | 8 (corridor) | campaign `20261210T170000Z`; `summary.csv`; 5 GT logs; offline geometry source separate | GT 0.05537/0.00388\*/0.05557/0.05548 m; Auto-2 settle 0.02888 m | recomputed (5 GT logs); offline counts/clearances not re-run |
 | 9 (runtime) | `benchmark_e4_runtime.py`, `e4_runtime.csv` | historical timing/allocation, measured host | cross-checked (archival); not re-measured |
-| 10 (Intel) | `benchmark_real_intel_comparison.py` (byte-identical to 063810c); `Intel-Table10-Reprocessing.md`; intel.clf SHA-256 `8db0ad62…` | 23908 samples, 508.7 m; counts/errors per Table 10 | recomputed (30/30 non-timing cells) |
+| 10 (Intel) | `benchmark_real_intel_comparison.py` (byte-identical to 063810c); `Intel-Table10-Reprocessing.md`; intel.clf SHA-256 `8db0ad62…` | 23908 samples, 508.7 m; counts/errors per Table 10 | author reprocessing; 30/30 non-timing cells cross-checked against author report |
 
 ## Commit / version disambiguation
 

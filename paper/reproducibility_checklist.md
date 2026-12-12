@@ -56,7 +56,7 @@ offline tables.
   `random.Random(9000+r)` for run `r=0..49`; identical per-phase seed lists are
   shared by both samplers.
 
-## 4. Items that changed this revision (re-run before submission)
+## 4. Historical revision notes (not new pre-submission run requirements)
 
 1. `run_gazebo_benchmark.py`: the `N_sampler >= 2` replay gate was removed for
    the closed-loop replay — a single emitted landmark now builds a
@@ -92,7 +92,9 @@ offline tables.
   are not covered by the offline commands above. `run_headless_auto_test.py`
   now logs the Gazebo ground-truth trajectory per mode to
   `bench_data/corridor_run_{1..4}.csv` (odom_sanitizer noise is off, so the
-  logged odometry equals the Gazebo pose), streams the chassis bumper contact
+  logged odometry is the simulator-provided odometry pose, not the raw
+  ground-truth pose; driver and GT-logger timestamps are not guaranteed to
+  coincide), streams the chassis bumper contact
   topic to `contact.log`, and accepts `--sigma-v/--sigma-w/--yaw-bias-rate/--runs`
   for noise-injected, multi-seed runs. The corridor world
   (`recovery_corridor.sdf`) now loads the `ignition-gazebo-contact-system` and a
