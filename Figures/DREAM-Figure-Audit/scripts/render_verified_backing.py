@@ -114,7 +114,7 @@ noise=pd.read_csv(D/'figS1_noise.csv');assert len(noise)==24 and (noise.included
 fig,axes=plt.subplots(1,2,figsize=(7.0,2.8),layout='constrained');
 for ax,fixed,var,expect,title in [(axes[0],'sigma_v','sigma_w',expectedW,r'(a) $\sigma_v=0.01$ m/s'),(axes[1],'sigma_w','sigma_v',expectedV,r'(b) $\sigma_\omega=0.02$ rad/s')]:
     for w in 'ABC':
-        a=noise[(noise.world==w)&(noise[fixed]==(.01 if fixed=='sigma_v' else .02))].sort_values(var);frac=(100*a.success/a.included).to_numpy();assert np.array_equal(frac,expect[w]);ax.plot(a[var],frac,'o-',lw=1.2,ms=4,color=COL[w],label='World '+w)
+        a=noise[(noise.world==w)&(noise[fixed]==(.01 if fixed=='sigma_v' else .02))].sort_values(var);frac=(100*a.success/a.included).to_numpy();assert np.array_equal(frac,expect[w]);ax.plot(a[var].to_numpy(),frac,'o-',lw=1.2,ms=4,color=COL[w],label='World '+w)
     ax.set(xlabel=r'$\sigma_\omega$ [rad/s]' if var=='sigma_w' else r'$\sigma_v$ [m/s]',ylabel='Success fraction [%]',ylim=(0,105),title=title);grid(ax);ax.legend(frameon=False,loc='lower left')
 save(fig,'fig_noise_sweep_2state')
 # FigS2.
@@ -122,11 +122,11 @@ a=pd.read_csv(D/'figS2_threshold.csv');assert len(a)==15
 expected={'A':[1,1,2,2,61],'B':[1,1,6,8,128],'C':[1,1,1,3,160]}
 fig,ax=plt.subplots(figsize=(4.8,2.5),layout='constrained');
 for w in 'ABC':
-    b=a[a.world==w];assert b.N_sampler.tolist()==expected[w];ax.plot(b.tau,b.lateral_error_m,'o-',lw=1.2,ms=4,color=COL[w],label='World '+w)
+    b=a[a.world==w];assert b.N_sampler.tolist()==expected[w];ax.plot(b.tau.to_numpy(),b.lateral_error_m.to_numpy(),'o-',lw=1.2,ms=4,color=COL[w],label='World '+w)
 ax.set(xlabel=r'$\tau$',ylabel='Max. lateral deviation [m]',ylim=(0,.31));grid(ax);legend(ax,3);save(fig,'fig5_tradeoff')
 fig,ax=plt.subplots(figsize=(4.8,2.5),layout='constrained');xs=np.arange(5)
 for i,w in enumerate('ABC'):
-    b=a[a.world==w];bars=ax.bar(xs+(i-1)*.24,b.N_sampler,width=.24,color=COL[w],label='World '+w)
+    b=a[a.world==w];bars=ax.bar(xs+(i-1)*.24,b.N_sampler.to_numpy(),width=.24,color=COL[w],label='World '+w)
     ax.bar_label(bars,fontsize=6,padding=1)
 ax.set(xticks=xs,xticklabels=['0.85','0.90','0.95','0.98','1.00'],xlabel=r'$\tau$',ylabel='Raw emitted landmarks',ylim=(0,178));grid(ax);legend(ax,3);save(fig,'fig4_sweep')
 (E/'render_check.json').write_text(json.dumps({'world_C_samples':n,'dense_transport_rounding_max_units':0 if full.exists() else .5e-6,'raw_baseline':len(r[r.kind=='baseline']),'raw_DREAM':len(d),'C_kinematic_return_samples':len(ret),'C_kinematic_return_endpoint_m':pe,'pareto_rows':len(p),'threshold_rows':len(a),'noise_unique_settings':len(noise),'noise_runs':int(noise.attempted.sum()),'noise_excluded':int((noise.attempted-noise.included).sum()),'noise_percentages_match_ESM':True},indent=2)+'\n')
