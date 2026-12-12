@@ -1,0 +1,4 @@
+=== A2: 10^5-Sample Sliding-Window Numerical Stability Check ===
+Offset=0e+00, refresh=None: max|ΔL|=6.222e-10, max|ΔR2_s|=6.661e-16, min_trace=1.374e+00, min_Css=1.374e+00
+Offset=1e+06, refresh=None: max|ΔL|=1.333e-09, max|ΔR2_s|=6.661e-16, min_trace=1.374e+00, min_Css=1.374e+00
+Offset=1e+06, refresh=10000: max|ΔL|=1.163e-09, max|ΔR2_s|=6.661e-16, min_trace=1.374e+00, min_Css=1.374e+00

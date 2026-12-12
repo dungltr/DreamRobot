@@ -1,0 +1,46 @@
+==============================================================================
+Sensitivity and reliability (two-state study, 50 runs)
+==============================================================================
+
+(S1a) success fraction vs sigma_omega (sigma_v=0.01 m/s)
+  w=0.005 w=0.01 w=0.02 w=0.03 w=0.05
+  A: 100% 94% 70% 44% 24%
+  B: 100% 92% 70% 50% 22%
+  C: 100% 88% 60% 44% 20%
+
+(S1b) success fraction vs sigma_v (sigma_omega=0.02 rad/s)
+  v=0.005 v=0.01 v=0.02 v=0.03
+  A: 72% 70% 58% 46%
+  B: 72% 70% 52% 36%
+  C: 66% 60% 50% 38%
+
+(S2) constant gyro bias (sigma_v=0.01, sigma_omega=0.02)
+  A bias=0.0005: mean=0.0624 m, success=62%
+  A bias=0.001: mean=0.0699 m, success=46%
+  A bias=0.002: mean=0.0963 m, success=24%
+  A bias=0.003: mean=0.1311 m, success=4%
+  A bias=0.004: mean=0.1690 m, success=2%
+  A bias=0.005: mean=0.2076 m, success=0%
+  A bias=0.01: mean=0.4035 m, success=0%
+  A bias=0.02: mean=0.7953 m, success=0%
+  B bias=0.0005: mean=0.0662 m, success=48%
+  B bias=0.001: mean=0.0798 m, success=34%
+  B bias=0.002: mean=0.1209 m, success=10%
+  B bias=0.003: mean=0.1656 m, success=0%
+  B bias=0.004: mean=0.2110 m, success=0%
+  B bias=0.005: mean=0.2566 m, success=0%
+  B bias=0.01: mean=0.4856 m, success=0%
+  B bias=0.02: mean=0.9420 m, success=0%
+  C bias=0.0005: mean=0.0687 m, success=48%
+  C bias=0.001: mean=0.0862 m, success=36%
+  C bias=0.002: mean=0.1367 m, success=12%
+  C bias=0.003: mean=0.1989 m, success=0%
+  C bias=0.004: mean=0.2630 m, success=0%
+  C bias=0.005: mean=0.3275 m, success=0%
+  C bias=0.01: mean=0.6513 m, success=0%
+  C bias=0.02: mean=1.2969 m, success=0%
+
+(S3) camera-loss fraction (nominal noise)
+  A: f=0.7:88%  f=0.8:82%  f=0.9:76%  f=1.0:70%
+  B: f=0.7:88%  f=0.8:88%  f=0.9:66%  f=1.0:70%
+  C: f=0.7:82%  f=0.8:76%  f=0.9:68%  f=1.0:60%

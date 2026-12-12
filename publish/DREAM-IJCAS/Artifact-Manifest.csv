@@ -3,12 +3,12 @@ input,DREAM-IJCAS(10).tex,89950,a77db20a2aacbce34eb7765cc538f8c1a6574b323dea2f0f
 input,ESM_1(7).tex,126400,82648a18555b7536088cd1d1cffb84d5c3e538bbbae7fd34e4c46ec75ab0e802,pre-revision; not included in delivery
 input,DREAM-IJCAS(7).pdf,440660,8d9b7175af88e78d8809234c8cad4e83ed130ee9c9aba5d043dbf5bd8259a06c,pre-revision; not included in delivery
 input,ESM_1(5).pdf,832656,9ba4dca4083e452bb57870d9421ce885d0c366b0467a04d34c5fec54c57d3b69,pre-revision; not included in delivery
-output,DREAM-IJCAS.tex,92937,824655cd0dd961f804f7b3b3491fbbf87c65cfefb4546e5093991495e4f3b192,revised source
-output,ESM_1.tex,128126,a852273333356ef51a88b1708a739272a5a07f40277da94f86d2c5ac2afa9aef,revised source
+output,DREAM-IJCAS.tex,92964,f153a21e2d369f883a504123b218f4ecb8e6587e5556a3a0b748013f1e634e51,revised source (R2 2026-12-12)
+output,ESM_1.tex,129123,962f75fc35a8e22693494b649ca136877093b067e5f9b2f85610fcd7ff1bb3c4,revised source (R2 2026-12-12)
 output,changes.diff,9487,9f7ffc37ba775dec7d02bc9c197f8069ebf0e8520a48ecf2882a2a943252bc48,historical audit record
 output,STATIC-VERIFICATION.txt,1659,976bd9684602ed5dc71b76d0c72234cf77375621569175bc72de36d00c436d83,historical audit record
 output,REVISION-RESPONSE.md,4627,08d4af0b87dde0cc6a4b0422212d0152b2d9e597d57d0c9de41b3255c3a57773,historical audit record
 output,DREAM-IJCAS-build-attempt.txt,600,c6bc82206dfea273c55a0c550ad2ba029495ff856baf6d45798e713248e9ebae,historical audit record
 output,ESM_1-build-attempt.txt,589,39df8f81e114ef92c03529306cfa82cff2b365eabd11a44eb5d889c9f23d6df2,historical audit record
-output,DREAM-IJCAS.pdf,656090,919743f61b9acad43917b6766d666584694c5feafd9b452544b8e6f68ccebd92,revised output
-output,ESM_1.pdf,839683,76a22473b807b7494e3f6556dc1c4a74e5be25ed768af44622b71296a7851ec6,revised output
+output,DREAM-IJCAS.pdf,656150,e05d8faa4e1dbd53c51f2b45f44a26dc7623d362e11005ff64b0d0d89ba076ba,revised output (R2 2026-12-12)
+output,ESM_1.pdf,841132,62fbbba8a9836f732f069a2806505e5624b387da8281e48aae8a2fa7d9dcda5e,revised output (R2 2026-12-12)

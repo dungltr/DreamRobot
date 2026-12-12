@@ -1,0 +1,85 @@
+============================================================================================
+Corner sweep: angle x half-width x R^2_th, + sagitta-cap mitigation
+============================================================================================
+ angle    hw sampler                   N    final    corner contact
+   45  0.60 DREAM 0.98                  2    0.030     0.194 no
+   45  0.60 DREAM 0.95                  1    0.030     0.000 YES
+   45  0.60 DREAM 0.90                  1    0.030     0.000 YES
+   45  0.60 DREAM 0.98 + sagitta .10    4    0.029     0.494 no
+   45  0.60 DREAM 0.90 + sagitta .10    3    0.029     0.485 no
+   45  0.60 sweep-angle 0.5             2    0.030     0.476 no
+   45  0.60 segment-error 0.05          2    0.029     0.466 no
+   45  0.60 segment-error 0.10          2    0.029     0.425 no
+   45  0.60 Douglas-Peucker 0.05        3    0.029     0.485 no
+   45  0.85 DREAM 0.98                  2    0.030     0.453 no
+   45  0.85 DREAM 0.95                  1    0.030     0.000 YES
+   45  0.85 DREAM 0.90                  1    0.030     0.000 YES
+   45  0.85 DREAM 0.98 + sagitta .10    4    0.029     0.749 no
+   45  0.85 DREAM 0.90 + sagitta .10    3    0.029     0.739 no
+   45  0.85 sweep-angle 0.5             2    0.030     0.731 no
+   45  0.85 segment-error 0.05          2    0.029     0.724 no
+   45  0.85 segment-error 0.10          2    0.029     0.682 no
+   45  0.85 Douglas-Peucker 0.05        3    0.029     0.739 no
+   45  1.10 DREAM 0.98                  2    0.030     0.712 no
+   45  1.10 DREAM 0.95                  1    0.030     0.000 YES
+   45  1.10 DREAM 0.90                  1    0.030     0.000 YES
+   45  1.10 DREAM 0.98 + sagitta .10    4    0.029     0.999 no
+   45  1.10 DREAM 0.90 + sagitta .10    3    0.029     0.989 no
+   45  1.10 sweep-angle 0.5             2    0.030     0.981 no
+   45  1.10 segment-error 0.05          2    0.029     0.974 no
+   45  1.10 segment-error 0.10          2    0.029     0.936 no
+   45  1.10 Douglas-Peucker 0.05        3    0.029     0.989 no
+   90  0.60 DREAM 0.98                  2    0.029     0.244 no
+   90  0.60 DREAM 0.95                  2    0.030     0.116 no
+   90  0.60 DREAM 0.90                  2    0.030     0.000 YES
+   90  0.60 DREAM 0.98 + sagitta .10    5    0.029     0.497 no
+   90  0.60 DREAM 0.90 + sagitta .10    5    0.030     0.495 no
+   90  0.60 sweep-angle 0.5             4    0.029     0.480 no
+   90  0.60 segment-error 0.05          3    0.030     0.474 no
+   90  0.60 segment-error 0.10          2    0.030     0.447 no
+   90  0.60 Douglas-Peucker 0.05        5    0.029     0.498 no
+   90  0.85 DREAM 0.98                  2    0.029     0.503 no
+   90  0.85 DREAM 0.95                  2    0.030     0.388 no
+   90  0.85 DREAM 0.90                  2    0.030     0.263 no
+   90  0.85 DREAM 0.98 + sagitta .10    5    0.029     0.747 no
+   90  0.85 DREAM 0.90 + sagitta .10    5    0.030     0.745 no
+   90  0.85 sweep-angle 0.5             4    0.029     0.730 no
+   90  0.85 segment-error 0.05          3    0.030     0.724 no
+   90  0.85 segment-error 0.10          2    0.030     0.697 no
+   90  0.85 Douglas-Peucker 0.05        5    0.029     0.748 no
+   90  1.10 DREAM 0.98                  2    0.029     0.768 no
+   90  1.10 DREAM 0.95                  2    0.030     0.666 no
+   90  1.10 DREAM 0.90                  2    0.030     0.552 no
+   90  1.10 DREAM 0.98 + sagitta .10    5    0.029     0.997 no
+   90  1.10 DREAM 0.90 + sagitta .10    5    0.030     0.995 no
+   90  1.10 sweep-angle 0.5             4    0.029     0.980 no
+   90  1.10 segment-error 0.05          3    0.030     0.974 no
+   90  1.10 segment-error 0.10          2    0.030     0.947 no
+   90  1.10 Douglas-Peucker 0.05        5    0.029     0.998 no
+  135  0.60 DREAM 0.98                  2    0.030     0.301 no
+  135  0.60 DREAM 0.95                  2    0.030     0.229 no
+  135  0.60 DREAM 0.90                  2    0.030     0.164 no
+  135  0.60 DREAM 0.98 + sagitta .10    5    0.029     0.496 no
+  135  0.60 DREAM 0.90 + sagitta .10    5    0.029     0.494 no
+  135  0.60 sweep-angle 0.5             5    0.030     0.478 no
+  135  0.60 segment-error 0.05          4    0.030     0.471 no
+  135  0.60 segment-error 0.10          3    0.029     0.446 no
+  135  0.60 Douglas-Peucker 0.05        6    0.030     0.497 no
+  135  0.85 DREAM 0.98                  2    0.030     0.621 no
+  135  0.85 DREAM 0.95                  2    0.030     0.572 no
+  135  0.85 DREAM 0.90                  2    0.030     0.525 no
+  135  0.85 DREAM 0.98 + sagitta .10    5    0.029     0.747 no
+  135  0.85 DREAM 0.90 + sagitta .10    5    0.029     0.745 no
+  135  0.85 sweep-angle 0.5             5    0.030     0.735 no
+  135  0.85 segment-error 0.05          4    0.030     0.731 no
+  135  0.85 segment-error 0.10          3    0.029     0.715 no
+  135  0.85 Douglas-Peucker 0.05        6    0.030     0.748 no
+  135  1.10 DREAM 0.98                  2    0.030     0.948 no
+  135  1.10 DREAM 0.95                  2    0.030     0.925 no
+  135  1.10 DREAM 0.90                  2    0.030     0.901 no
+  135  1.10 DREAM 0.98 + sagitta .10    5    0.029     0.999 no
+  135  1.10 DREAM 0.90 + sagitta .10    5    0.029     0.999 no
+  135  1.10 sweep-angle 0.5             5    0.030     0.995 no
+  135  1.10 segment-error 0.05          4    0.030     0.994 no
+  135  1.10 segment-error 0.10          3    0.029     0.987 no
+  135  1.10 Douglas-Peucker 0.05        6    0.030     1.000 no

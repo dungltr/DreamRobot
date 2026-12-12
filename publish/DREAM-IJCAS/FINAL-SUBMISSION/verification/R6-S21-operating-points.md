@@ -1,5 +1,12 @@
 # R6 — S21 operating points (partial verification)
 
+> **Resolved in R2 (F3), 2026-12-12:** the abs+speed angle for S21 was confirmed
+> as **1.5 rad** by direct reproduction with `benchmark_e3_frontier.sweep_abs_angle_speed`
+> at `angle=1.5`, `r2_th=0.98` (population std, ddof=0). All 54 S21 result cells
+> reproduce to printed precision. See `R2-F3-S21-operating-points.md` and
+> `R2-F3-S21-108records.csv`. The sentence before S21 in `ESM_1.tex` now states the
+> fixed operating points.
+
 ## Confirmed (from source inspection)
 
 - DREAM: τ = 0.98 (benchmark_e3_timeaware.py and benchmark_e4_trajectories.py use r2_threshold=0.98).

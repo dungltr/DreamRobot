@@ -1,0 +1,34 @@
+========================================================================================
+M5 extended noise / operating-envelope study (50 runs, sigma_v=0.01, sigma_w=0.02)
+========================================================================================
+
+(a) wheel-radius scale error eps_r (v_meas=(1+eps_r) v)
+  eps_r=0.00  A: 0.057 m / 70%   B: 0.054 m / 70%   C: 0.062 m / 60%
+  eps_r=0.01  A: 0.057 m / 70%   B: 0.054 m / 70%   C: 0.061 m / 60%
+  eps_r=0.02  A: 0.057 m / 70%   B: 0.054 m / 70%   C: 0.061 m / 60%
+  eps_r=0.05  A: 0.056 m / 70%   B: 0.053 m / 70%   C: 0.061 m / 62%
+
+(b) gyro/heading scale error eps_b (w_meas=(1+eps_b) w)
+  eps_b=0.00  A: 0.057 m / 70%   B: 0.054 m / 70%   C: 0.062 m / 60%
+  eps_b=0.01  A: 0.115 m / 12%   B: 0.098 m / 24%   C: 0.105 m / 20%
+  eps_b=0.02  A: 0.219 m / 0%   B: 0.185 m / 0%   C: 0.205 m / 0%
+  eps_b=0.05  A: 0.574 m / 0%   B: 0.490 m / 0%   C: 0.549 m / 0%
+
+(c) both-sign gyro bias
+  bias=-0.020  A: 2.437 m / 0%   B: 2.168 m / 0%   C: 2.781 m / 0%
+  bias=-0.010  A: 1.234 m / 0%   B: 1.101 m / 0%   C: 1.443 m / 0%
+  bias=-0.005  A: 0.610 m / 0%   B: 0.538 m / 0%   C: 0.723 m / 0%
+  bias= 0.005  A: 0.632 m / 0%   B: 0.599 m / 0%   C: 0.737 m / 0%
+  bias= 0.010  A: 1.249 m / 0%   B: 1.165 m / 0%   C: 1.459 m / 0%
+  bias= 0.020  A: 2.443 m / 0%   B: 2.257 m / 0%   C: 2.828 m / 0%
+
+(d) process/actuation (slip) noise sigma_pw on the TRUE pose (controller cannot observe it)
+  sigma_pw=0.00  A: 0.057 m / 70%   B: 0.054 m / 70%   C: 0.062 m / 60%
+  sigma_pw=0.01  A: 0.057 m / 72%   B: 0.054 m / 66%   C: 0.062 m / 58%
+  sigma_pw=0.02  A: 0.062 m / 60%   B: 0.058 m / 54%   C: 0.067 m / 50%
+  sigma_pw=0.05  A: 0.093 m / 34%   B: 0.087 m / 36%   C: 0.102 m / 30%
+
+(e) minimum footprint wall clearance along the noisy return (nominal noise)
+  A: mean PE=0.057 m  min clearance=0.834 m  (all positive = no wall contact)
+  B: mean PE=0.054 m  min clearance=0.645 m  (all positive = no wall contact)
+  C: mean PE=0.062 m  min clearance=0.840 m  (all positive = no wall contact)
