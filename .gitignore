@@ -59,6 +59,7 @@ publish/DREAM-IJCAS/**
 !publish/DREAM-IJCAS/
 !publish/DREAM-IJCAS/**/
 !publish/DREAM-IJCAS/**/*.csv
+!publish/DREAM-IJCAS/Table-Reproduction-Map.md
 # Canonical final verification package (checksums, audit reports, patches) for reviewers
 !publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/**
 
