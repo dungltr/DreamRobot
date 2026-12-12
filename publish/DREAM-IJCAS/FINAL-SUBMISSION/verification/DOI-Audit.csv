@@ -1,0 +1,32 @@
+citation_key,type,doi_or_url,status,verdict
+mulubika2025,journal,10.1017/S0263574724002145,printed,resolver check pending
+keogh2001,conf,10.1109/icdm.2001.989531,printed,resolver check pending
+meratnia2004,conf,10.1007/978-3-540-24741-8_44,printed,resolver check pending
+muckell2013,journal,10.1007/s10707-013-0184-0,printed,resolver check pending
+le2019dream,workshop,https://ceur-ws.org/Vol-2322/DARLIAP_5.pdf,URL only (CEUR-WS),no DOI — URL ok
+le2020dream,book-chapter,10.1007/978-3-662-62386-2_2,printed,resolver check pending
+le2026iot,conf,10.1109/ECAI69016.2026.11613806,printed,IEEE Xplore check required (Le & Dai 2026)
+heemels2012,journal,10.1109/cdc.2012.6425820,printed,resolver check pending
+labbe2019,journal,10.1002/rob.21831,printed,verify 36(2) 416-446 (Labbé & Michaud 2019)
+campos2021,journal,10.1109/tro.2021.3075644,printed,resolver check pending
+murartal2017,journal,10.1109/tro.2017.2705103,printed,resolver check pending
+tourani2022,journal,10.3390/s22239297,printed,resolver check pending
+rosinol2020,conf,10.1109/icra40945.2020.9196885,printed,resolver check pending
+merzlyakov2021,conf,10.1109/iros51168.2021.9636615,printed,resolver check pending
+kasyanov2017,conf,10.1109/iros.2017.8206581,printed,resolver check pending
+aghili2022,journal,10.1109/tmech.2021.3087729,printed,resolver check pending
+zhang2021nn,journal,10.1109/tsmc.2019.2933050,printed,resolver check pending
+cordie2024,journal,10.3389/frobt.2024.1225297,printed,resolver check pending
+khelloufi2020,journal,10.1017/S0263574719000900,printed,resolver check pending
+brooks2016,conf,10.1109/roman.2016.7745162,printed,resolver check pending
+liu2023,journal,10.1177/17298806231191606,printed,resolver check pending
+furgale2010,journal,10.1002/rob.20342,printed,resolver check pending
+borenstein1996,journal,10.1109/70.544770,printed,resolver check pending
+miskowicz2006,journal,10.3390/s6010049,printed,resolver check pending
+astrom2002,conf,10.1109/cdc.2002.1184824,printed,resolver check pending
+miskowicz2016,book,,MISSING DOI — candidate 10.1201/b19013 (CRC Press, Event-Based Control and Signal Processing),Crossref/Taylor & Francis verification required
+douglas1973,journal,10.3138/fm57-6770-u75u-7727,printed,resolver check pending
+ramer1972,journal,10.1016/s0146-664x(72)80017-0,printed,resolver check pending
+elmeleegy2009,conf,10.14778/1687627.1687645,printed,resolver check pending
+coulter1992,tech-report,CMU-RI-TR-92-01,no DOI — report ID,URL/ID ok
+intelradish,dataset,https://www.ipb.uni-bonn.de/datasets/index.html,no DOI — dataset URL,URL ok
