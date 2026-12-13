@@ -1,9 +1,15 @@
-# Evidence-Reproduction-Map — DREAM–IJCAS (R5 Final+)
+# Evidence-Reproduction-Map — DREAM–IJCAS (V4 submission)
 
 Complements `Table-Reproduction-Map.md` (main tables 1–10). This map covers the
-ESM tables and figures with the R2/R3 data-integrity evidence. R5 Final input
-fingerprints: main TeX `4916d62c…` and ESM TeX `51018ded…`; the final artifact
+ESM tables and figures with the R2/R3 data-integrity evidence. V4 input
+fingerprints: main TeX `7fece089…` and ESM TeX `4b283802…`; the final artifact
 fingerprints (post-compilation) are recorded in `Artifact-Manifest.csv`, not here.
+
+Frozen release: the submission entry point is the Git tag
+`v2.1-ijcas-submission` (PENDING AUTHOR APPROVAL). Until the tag is created, the
+commit-pinned links in the main article's Data Availability section are the
+stable entry points; historical execution/archive commits retain their distinct
+provenance roles.
 
 Evidence types (per M12): analytic, synthetic-numerical, synthetic offline
 kinematic evaluation, offline-recorded-replay, stochastic-kinematic,

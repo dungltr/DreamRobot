@@ -45,6 +45,13 @@ The manuscript reports the benchmark snapshot `84a2798cd46565b3dd72f9210511a7f5f
 - Table 4 uses an offline refinement at cap 0.10 m from DREAM plus both endpoints; the refinement count includes boundary and inserted points. The independent Douglas–Peucker comparator uses 0.05 m.
 - Archived noise runs: `bench_data/two_state_runs.csv`. Do not claim that aggregate command output reproduces the archived file byte-for-byte without verification.
 
+**Submission snapshot:** the IJCAS V4 submission is versioned in this repository;
+the frozen entry point is the Git tag `v2.1-ijcas-submission` (pending author
+approval). The table/figure evidence map is
+`publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/Evidence-Reproduction-Map.md`,
+and the byte length + SHA-256 of the four manuscript files are recorded in
+`publish/DREAM-IJCAS/Artifact-Manifest.csv`.
+
 ---
 
 ## 1. One-time setup
