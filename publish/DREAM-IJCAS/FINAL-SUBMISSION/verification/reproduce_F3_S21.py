@@ -12,9 +12,13 @@ import csv
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "src", "vslam_recovery_core", "src"))
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = next(p for p in (HERE, *HERE.parents)
+            if (p / "run_gazebo_benchmark.py").is_file()
+            and (p / "bench_data").is_dir())
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src/vslam_recovery_core/src"))
 
 import benchmark_e3_frontier as e3  # noqa: E402
 import benchmark_baselines_gazebo as bb  # noqa: E402

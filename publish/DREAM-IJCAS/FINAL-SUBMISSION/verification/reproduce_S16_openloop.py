@@ -13,19 +13,25 @@ Report mean +- 95% CI (z=1.96, ddof=1).
 Run: python3 reproduce_S16_openloop.py
 """
 import sys, os, csv, random
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                "src", "vslam_recovery_core", "src"))
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+ROOT = next(p for p in (HERE, *HERE.parents)
+            if (p / 'run_gazebo_benchmark.py').is_file()
+            and (p / 'bench_data').is_dir())
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / 'src/vslam_recovery_core/src'))
+from scipy.stats import t as _t
 import run_gazebo_benchmark as rb
 
 RUNS = 50
 SIGMA_V, SIGMA_W = 0.01, 0.02
 
 
-def mean_ci(values, z=1.96):
-    m = sum(values) / len(values)
-    var = sum((v - m) ** 2 for v in values) / (len(values) - 1)
-    return m, z * (var / len(values)) ** 0.5
+def mean_ci(values):
+    x = [v for v in values if v != float("inf")]
+    m = sum(x) / len(x)
+    var = sum((v - m) ** 2 for v in x) / (len(x) - 1)
+    return m, _t.ppf(0.975, len(x) - 1) * (var / len(x)) ** 0.5
 
 
 def main():
