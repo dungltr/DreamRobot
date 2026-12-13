@@ -87,7 +87,7 @@ def main():
         w.writerow(FIELDS)
         w.writerows(rows)
     print('wrote', out, len(rows), 'per-run records')
-    excl = sum(1 for r in rows if r[10] == 'len(d)<2')
+    excl = sum(1 for r in rows if r[11] == 'len(d)<2')
     completed = sum(1 for r in rows if r[8] is True)
     print(f'excluded: {excl} / {len(rows)} | completed (engine): {completed}')
 

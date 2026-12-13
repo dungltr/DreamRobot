@@ -1,7 +1,10 @@
 import sys, csv, random
 from pathlib import Path
-HERE = Path("/home/ubuntu/codewhale_recoveryRobotDREAM")
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE/'src/vslam_recovery_core/src'))
+HERE = Path(__file__).resolve().parent
+ROOT = next(p for p in (HERE, *HERE.parents)
+            if (p / "run_gazebo_benchmark.py").is_file()
+            and (p / "bench_data").is_dir())
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "src/vslam_recovery_core/src"))
 import run_gazebo_benchmark as rb
 import benchmark_baselines_gazebo as bb
 import benchmark_pareto as bp

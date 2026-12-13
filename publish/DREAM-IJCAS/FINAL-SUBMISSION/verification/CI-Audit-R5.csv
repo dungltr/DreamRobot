@@ -1,0 +1,6 @@
+table,row,column,source_csv,n,mean,sample_sd,t_critical,half_width,printed_value,status
+S18,C sweep-abs-angle,heading RMSE,S18-perrun-R4.csv,50,0.035781072,0.003892031,2.009575234,0.001106103,0.036$\pm$0.001,MATCH
+S19,curved_40m,paired diff,S19-perrun-R4.csv,50,-0.023395902,0.044977260,2.009575234,0.012782396,-0.023$\pm$0.013,MATCH
+S19,curved_100m,paired diff,S19-perrun-R4.csv,50,-0.063437522,0.195338559,2.009575234,0.055514604,-0.063$\pm$0.056,MATCH
+S24,C,raw DR (%),S24-perrun-R4.csv,50,90.606060606,1.960040073,2.009575234,0.557037225,90.6\%$\pm$0.6\%,MATCH
+S25,A corrected-map,mean PE_true,S25-perrun-R4.csv,50,0.053384948,0.025106673,2.009575234,0.007135238,0.0534$\pm$0.0071,MATCH
