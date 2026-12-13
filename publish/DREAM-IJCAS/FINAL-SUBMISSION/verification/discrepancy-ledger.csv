@@ -1,0 +1,42 @@
+table_id,cell,historical_value,current_value,full_precision_recomputed,cause_status,manuscript_impact,evidence
+S5 (tab:m7),sweep-angle obstacle clearance,0.040--0.043,0.040--0.332,0.040--0.332 (min matches 0.040; modes 3-4 clear at 0.331-0.332),UNKNOWN,baseline clearance range; min (safety-relevant) unchanged,benchmark_m7_corridor.py remote run; R7-corridor-reproduction-remote.txt
+S18 (tab:baselines),B swing-inspired path error,0.087+/-0.000,0.088+/-0.000,0.088+/-0.000,UNKNOWN,baseline path error; 1 mm,remote_s18.txt
+S18 (tab:baselines),C swing-inspired N,7.2+/-0.2,7.1+/-0.1,7.1+/-0.1,UNKNOWN,baseline count,remote_s18.txt
+S18 (tab:baselines),C swing-inspired psi-RMSE,0.372+/-0.016,0.377+/-0.009,0.377+/-0.009,UNKNOWN,baseline heading RMSE,remote_s18.txt
+S19 (tab:m10) straight 20m,PE base,0.491,0.450,0.450,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) straight 20m,PE DREAM,0.486,0.444,0.444,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) straight 20m,success,4%/4%,8%/6%,8%/6%,HYPOTHESIS (d186136),long-trace success fraction,remote_s19.txt
+S19 (tab:m10) curved 20m,PE base,0.241,0.236,0.236,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 20m,PE DREAM,0.233,0.229,0.229,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 20m,success,16%/14%,12%/12%,12%/12%,HYPOTHESIS (d186136),long-trace success fraction,remote_s19.txt
+S19 (tab:m10) straight 40m,PE base,1.174,1.228,1.228,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) straight 40m,PE DREAM,1.166,1.221,1.221,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) straight 40m,success,4%/6%,2%/4%,2%/4%,HYPOTHESIS (d186136),long-trace success fraction,remote_s19.txt
+S19 (tab:m10) curved 40m,PE base,0.607,0.649,0.649,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 40m,PE DREAM,0.586,0.626,0.626,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 40m,success,2%/2%,4%/4%,4%/4%,HYPOTHESIS (d186136),long-trace success fraction,remote_s19.txt
+S19 (tab:m10) straight 100m,PE base,4.745,4.463,4.463,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) straight 100m,PE DREAM,4.732,4.449,4.449,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 100m,PE base,2.688,2.520,2.520,HYPOTHESIS (d186136 two-state refactor; not run at pre-refactor commit),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 100m,PE DREAM,2.594,2.456,2.456,HYPOTHESIS (d186136),long-trace endpoint error,remote_s19.txt
+S19 (tab:m10) curved 100m,success,2%/2%,0%/0%,0%/0%,HYPOTHESIS (d186136),long-trace success fraction,remote_s19.txt
+S15 (tab:m6) long straight to sharp turn,PE base,0.036,0.037,0.037,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) long straight to sharp turn,PE DREAM,0.036,0.037,0.037,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) low-curvature long arc,PE base,0.040,0.038,0.038,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) low-curvature long arc,PE DREAM,0.040,0.038,0.038,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) low-curvature long arc,success,94%,96%,96%,HYPOTHESIS (d186136),independent-trace success,remote_s15.txt
+S15 (tab:m6) alternating S,PE base,0.036,0.034,0.034,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) alternating S,PE DREAM,0.036,0.034,0.034,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) alternating S,success,100%,98%,98%,HYPOTHESIS (d186136),independent-trace success,remote_s15.txt
+S15 (tab:m6) stop--turn--go,PE base,0.029,0.030,0.030,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) stop--turn--go,PE DREAM,0.029,0.030,0.030,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) hairpin U-turn,PE DREAM,0.033,0.032,0.032,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) self-crossing,PE DREAM,0.052,0.051,0.051,HYPOTHESIS (d186136),independent-trace endpoint,remote_s15.txt
+S15 (tab:m6) self-crossing,success,82%,80%,80%,HYPOTHESIS (d186136),independent-trace success,remote_s15.txt
+S28 (tab:m5) wheel-radius scale,mean PE,0.058 / 0.058 / 0.057,0.057 / 0.057 / 0.056,0.057 / 0.057 / 0.056,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) wheel-radius scale,success,64% / 64% / 66%,70% / 70% / 70%,70% / 70% / 70%,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) angular-rate scale,mean PE,0.119 / 0.234 / 0.573,0.115 / 0.219 / 0.574,0.115 / 0.219 / 0.574,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) angular-rate scale,success,16% / 0% / 0%,12% / 0% / 0%,12% / 0% / 0%,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) process noise,mean PE,0.058 / 0.065 / 0.099,0.057 / 0.062 / 0.093,0.057 / 0.062 / 0.093,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) process noise,success,58% / 58% / 36%,72% / 60% / 34%,72% / 60% / 34%,HYPOTHESIS (d186136),perturbation sensitivity,remote_s28.txt
+S28 (tab:m5) gyro bias,mean PE + success,0.61--0.63 / 0%,0.61--0.63 / 0% (unchanged),0.610--0.632 / 0%,N/A (reproduces; false positive in earlier D flag),none,remote_s28.txt
