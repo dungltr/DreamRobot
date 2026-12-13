@@ -3,12 +3,16 @@ input,DREAM-IJCAS(10).tex,89950,a77db20a2aacbce34eb7765cc538f8c1a6574b323dea2f0f
 input,ESM_1(7).tex,126400,82648a18555b7536088cd1d1cffb84d5c3e538bbbae7fd34e4c46ec75ab0e802,pre-revision; not included in delivery
 input,DREAM-IJCAS(7).pdf,440660,8d9b7175af88e78d8809234c8cad4e83ed130ee9c9aba5d043dbf5bd8259a06c,pre-revision; not included in delivery
 input,ESM_1(5).pdf,832656,9ba4dca4083e452bb57870d9421ce885d0c366b0467a04d34c5fec54c57d3b69,pre-revision; not included in delivery
-output,DREAM-IJCAS.tex,93528,4916d62ca6d49aac6d3a8419b6add6dd3079f40b7fcedfec5568213467d94bbb,final submission (R5)
-output,ESM_1.tex,129063,51018ded7f514f7835d0d0b4436c1648e09dcd94cedd326b013d11cf7aec4e51,final submission (R5)
+output,DREAM-IJCAS.tex,94328,7fece08971908e71e126a9288bebf8e3d08c73cf32cf7c879f39cc1dc5f9b92f,final submission (R5 Final+)
+output,ESM_1.tex,129319,4b283802d4d76cb8a19ea5dada7df1159a5404e40d5445083d9ed07b0909c452,final submission (R5 Final+)
 output,changes.diff,9487,9f7ffc37ba775dec7d02bc9c197f8069ebf0e8520a48ecf2882a2a943252bc48,historical audit record
 output,STATIC-VERIFICATION.txt,1659,976bd9684602ed5dc71b76d0c72234cf77375621569175bc72de36d00c436d83,historical audit record
 output,REVISION-RESPONSE.md,4627,08d4af0b87dde0cc6a4b0422212d0152b2d9e597d57d0c9de41b3255c3a57773,historical audit record
 output,DREAM-IJCAS-build-attempt.txt,600,c6bc82206dfea273c55a0c550ad2ba029495ff856baf6d45798e713248e9ebae,historical audit record
 output,ESM_1-build-attempt.txt,589,39df8f81e114ef92c03529306cfa82cff2b365eabd11a44eb5d889c9f23d6df2,historical audit record
-output,DREAM-IJCAS.pdf,657353,bcbc93dbdc500f262dc6487d96ddde3fa5e5cc8e70d74e0590ac59a0105def73,final submission (R5)
-output,ESM_1.pdf,841112,8c0bb1c3810446a004e0265a4532f28b83ec09ba161c9024b00216f8c2b7fd3a,final submission (R5)
+output,DREAM-IJCAS.pdf,658118,dc047363b2b05a4cd7f83f962fccf9ede7ab906844964b1ea9f436d4671f43ed,final submission (R5 Final+)
+output,ESM_1.pdf,841214,a5262da1b31c01ef13a2243c9a7586eda6ff1253cd7e90a5f78893e85c9a98a1,final submission (R5 Final+)
+historical,DREAM-IJCAS.tex,93528,4916d62ca6d49aac6d3a8419b6add6dd3079f40b7fcedfec5568213467d94bbb,final submission (R5, superseded by R5 Final+)
+historical,ESM_1.tex,129063,51018ded7f514f7835d0d0b4436c1648e09dcd94cedd326b013d11cf7aec4e51,final submission (R5, superseded by R5 Final+)
+historical,DREAM-IJCAS.pdf,657353,bcbc93dbdc500f262dc6487d96ddde3fa5e5cc8e70d74e0590ac59a0105def73,final submission (R5, superseded by R5 Final+)
+historical,ESM_1.pdf,841112,8c0bb1c3810446a004e0265a4532f28b83ec09ba161c9024b00216f8c2b7fd3a,final submission (R5, superseded by R5 Final+)
