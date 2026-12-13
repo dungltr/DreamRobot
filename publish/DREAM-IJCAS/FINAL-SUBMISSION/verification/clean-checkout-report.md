@@ -14,8 +14,9 @@
 
 ## Reproduction commands (offline)
 
-All scripts use a `Path`-based repo-root locator and can run from a clean
-checkout (no absolute paths, no hidden PYTHONPATH):
+The following offline scripts were checked to run from a clean checkout using a
+`Path`-based repo-root locator resolved from `__file__` (no absolute paths, no
+hidden `PYTHONPATH`):
 
 | Table(s) | Command | Output |
 |---|---|---|
@@ -37,6 +38,11 @@ checkout (no absolute paths, no hidden PYTHONPATH):
   independent reviewer re-download.
 - Historical A/B/C recording logs/rosbag are unavailable
   (`ABC-recording-provenance.md`).
+- `reproduce_N06_perrun.py` wraps the S19 export in `try/except` and prints
+  `S19 skipped (API mismatch)` while continuing, so a clean-checkout run can
+  terminate successfully without producing S19 rows. This is recorded as a
+  limitation and is not treated as a full clean-checkout success for S19; no
+  code change or re-run was performed in this pass.
 
 ## Verification gates
 

@@ -227,7 +227,7 @@ S6,1,3,1,Condition / assumption,Angular-rate scale error,Angular-rate scale erro
 S6,1,3,2,Reported result or scope,Angular-rate scale error,World~A only: 2\% gives 0\% success (Table~\ref{tab:m5}).,C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S6,1,3,3,Status,Angular-rate scale error,\mbox{Tested},C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S6,1,4,1,Condition / assumption,Long traces,Long traces,C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
-S6,1,4,2,Reported result or scope,Long traces,"20--100~m, length-scaled timeout: $\mathrm{PE}_{\mathrm{true}}=0.23$--$4.75$~m; metre-scale drift limits the tested configuration (Table~\ref{tab:m10}).",C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
+S6,1,4,2,Reported result or scope,Long traces,"20--100~m, length-scaled timeout: mean true endpoint errors 0.229--4.449~m (DREAM), 0.236--4.463~m (baseline); metre-scale drift limits this configuration (Table~\ref{tab:m10}).",C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S6,1,4,3,Status,Long traces,\mbox{Tested},C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S6,1,5,1,Condition / assumption,Corridor demonstration,Corridor demonstration,C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
 S6,1,5,2,Reported result or scope,Corridor demonstration,"Gazebo: 15~m, two obstacles, four archived original-protocol runs plus one Auto-2 settle diagnostic; no recorded chassis bumper contact events. Endpoint timing and contact-log limitations are described in Section~\ref{sec:corridor_protocol}. Offline grid results are separate (Tables~\DreamExternalRef{tab:auto}, \ref{tab:m7}).",C,,S22; two_state_runs.csv; Tables S19/S28; archived physics summary,"Reviewed as label, protocol or internal consistency; not a numerical reproduction."
@@ -833,7 +833,7 @@ S18,1,31,1,World,C,C,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only li
 S18,1,31,2,Method,C,Sweep-abs-angle (0.5~rad),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,31,3,$N$,C,17.0$\pm$0.0,A,17.0,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
 S18,1,31,4,max path error (m),C,0.021$\pm$0.000,A,0.021,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
-S18,1,31,5,$\psi$-RMSE (rad),C,0.036$\pm$0.002,A,0.036,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
+S18,1,31,5,$\psi$-RMSE (rad),C,0.036$\pm$0.001,A,0.036±0.001,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Student-t CI on 50 records (S18-perrun-R4.csv; CI-Audit-R5.csv)
 S18,1,32,1,World,C,C,L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,32,2,Method,C,Segment-error (0.05~m),L,,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),Row identifier or specified input.
 S18,1,32,3,$N$,C,9.0$\pm$0.0,A,9.0,benchmark_baselines_gazebo.py; e3_timeaware.csv (only limited deterministic comparison),
@@ -908,7 +908,7 @@ S19,1,4,4,$N_{\mathrm{base}}$,curved 40~m,190,A,190,benchmark_m10_longtimeout.py
 S19,1,4,5,$N_{\mathrm{DREAM}}$,curved 40~m,51,A,51,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,4,6,PE base (m),curved 40~m,0.649,PASS,0.649,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.607 vs recomputed 0.649 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,4,7,PE DREAM (m),curved 40~m,0.626,PASS,0.626,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.586 vs recomputed 0.626 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,4,8,diff (m),curved 40~m,$-0.023\pm0.013$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,4,8,diff (m),curved 40~m,$-0.023\pm0.013$,A,-0.023±0.013,benchmark_m10_longtimeout.py; printed means/timeout formula,Student-t paired CI on 50 paired per-run differences (S19-perrun-R4.csv; CI-Audit-R5.csv); independent aggregation of archived observations not an engine rerun.
 S19,1,4,9,succ b/d,curved 40~m,4\%/4\%,PASS,4%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 4%/4% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,5,1,Trace,straight 100~m,straight 100~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,5,2,$D_{\mathrm{path}}$ (m),straight 100~m,100.4,A,100.4,benchmark_m10_longtimeout.py; printed means/timeout formula,
@@ -926,7 +926,7 @@ S19,1,6,4,$N_{\mathrm{base}}$,curved 100~m,497,A,497,benchmark_m10_longtimeout.p
 S19,1,6,5,$N_{\mathrm{DREAM}}$,curved 100~m,129,A,129,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,6,6,PE base (m),curved 100~m,2.520,PASS,2.520,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.688 vs recomputed 2.520 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,6,7,PE DREAM (m),curved 100~m,2.456,PASS,2.456,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2.594 vs recomputed 2.456 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,6,8,diff (m),curved 100~m,$-0.063\pm0.056$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,6,8,diff (m),curved 100~m,$-0.063\pm0.056$,A,-0.063±0.056,benchmark_m10_longtimeout.py; printed means/timeout formula,Student-t paired CI on 50 paired per-run differences (S19-perrun-R4.csv; CI-Audit-R5.csv); independent aggregation of archived observations not an engine rerun.
 S19,1,6,9,succ b/d,curved 100~m,0\%/0\%,PASS,0%/0%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 2%/2% vs recomputed 0%/0% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S20,1,1,1,Family,straight,straight,L,,bench_data/e4_trajectories.csv (36 rows),Row identifier or specified input.
 S20,1,1,2,speed,straight,const,L,,bench_data/e4_trajectories.csv (36 rows),Row identifier or specified input.
@@ -1214,7 +1214,7 @@ S24,1,2,2,$N_{\mathrm{sampler}}$,B,$8.0\pm0.0$,A,8.0±0.0,run_gazebo_benchmark.p
 S24,1,2,3,$\mathrm{DR}_{\mathrm{raw}}$,B,$69.2\%\pm0.0\%$,C,,run_gazebo_benchmark.py: run_mc; raw-count denominator,DR consistent with raw clean-baseline denominator and rounded mean; original per-run CI unverified.
 S24,1,3,1,World,C,C,L,,run_gazebo_benchmark.py: run_mc; raw-count denominator,Row identifier or specified input.
 S24,1,3,2,$N_{\mathrm{sampler}}$,C,$3.1\pm0.2$,A,3.1±0.2,run_gazebo_benchmark.py: run_mc; raw-count denominator,
-S24,1,3,3,$\mathrm{DR}_{\mathrm{raw}}$,C,$90.6\%\pm0.6\%$,C,,run_gazebo_benchmark.py: run_mc; raw-count denominator,DR consistent with raw clean-baseline denominator and rounded mean; original per-run CI unverified.
+S24,1,3,3,$\mathrm{DR}_{\mathrm{raw}}$,C,$90.6\%\pm0.6\%$,A,90.6%±0.6%,run_gazebo_benchmark.py: run_mc; raw-count denominator,Student-t CI on 50 records matches printed (S24-perrun-R4.csv; CI-Audit-R5.csv).
 S24,2,1,1,World,A,A,L,,run_gazebo_benchmark.py: run_mc; raw-count denominator,Row identifier or specified input.
 S24,2,1,2,DREAM,A,$0.030\pm0.000$,A,0.030±0.000,run_gazebo_benchmark.py: run_mc; raw-count denominator,
 S24,2,1,3,two-rate baseline,A,0.030,A,0.030,run_gazebo_benchmark.py: run_mc; raw-count denominator,
@@ -1232,7 +1232,7 @@ S25,1,1,5,succ ($<0.06$~m),A,70\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,2,1,World,A,A,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,2,2,Frame,A,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,2,3,$N_{\mathrm{sampler}}$,A,2.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,2,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),A,$0.0534\pm0.0071$,A,0.0534±0.0071,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0534, succ 74%; CI halfwidth 0.0070 vs printed (0.0002 diff, rounding)"
+S25,1,2,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),A,$0.0534\pm0.0071$,A,0.0534±0.0071,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0534, succ 74%; Student-t CI halfwidth 0.0071 on 50 records (matches printed)"
 S25,1,2,5,succ ($<0.06$~m),A,74\%,A,74%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S25,1,3,1,World,B,B,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,3,2,Frame,B,odometry,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
@@ -1242,7 +1242,7 @@ S25,1,3,5,succ ($<0.06$~m),B,70\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,4,1,World,B,B,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,4,2,Frame,B,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,4,3,$N_{\mathrm{sampler}}$,B,8.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,4,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),B,$0.0454\pm0.0069$,A,0.0454±0.0069,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0454, succ 86%; CI halfwidth 0.0067 vs printed (0.0002 diff, rounding)"
+S25,1,4,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),B,$0.0454\pm0.0069$,A,0.0454±0.0069,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0454, succ 86%; Student-t CI halfwidth 0.0069 on 50 records (matches printed)"
 S25,1,4,5,succ ($<0.06$~m),B,86\%,A,86%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S25,1,5,1,World,C,C,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,5,2,Frame,C,odometry,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
@@ -1252,7 +1252,7 @@ S25,1,5,5,succ ($<0.06$~m),C,60\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,6,1,World,C,C,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,6,2,Frame,C,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,6,3,$N_{\mathrm{sampler}}$,C,3.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,6,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),C,$0.0501\pm0.0068$,A,0.0501±0.0068,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0501, succ 78%; CI halfwidth 0.0066 vs printed (0.0002 diff, rounding)"
+S25,1,6,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),C,$0.0501\pm0.0068$,A,0.0501±0.0068,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0501, succ 78%; Student-t CI halfwidth 0.0068 on 50 records (matches printed)"
 S25,1,6,5,succ ($<0.06$~m),C,78\%,A,78%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S26,1,1,1,World,A,A,L,,figS1_noise.csv; benchmark_sensitivity.py,Row identifier or specified input.
 S26,1,1,2,0.005,A,100,B,,figS1_noise.csv; benchmark_sensitivity.py,Matches Fig. S1 backing CSV; not a fresh Monte Carlo run.

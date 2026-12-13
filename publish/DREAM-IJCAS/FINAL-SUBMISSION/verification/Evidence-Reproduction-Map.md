@@ -1,17 +1,19 @@
-# Evidence-Reproduction-Map — DREAM–IJCAS (R5)
+# Evidence-Reproduction-Map — DREAM–IJCAS (R5 Final+)
 
 Complements `Table-Reproduction-Map.md` (main tables 1–10). This map covers the
-ESM tables and figures with the R2/R3 data-integrity evidence, pinned to
-commit `eb23199` (evidence, R5) / manuscript TeX hashes `76731057…` (main) and
-`51018ded…` (ESM, R5) — R5 input fingerprints.
+ESM tables and figures with the R2/R3 data-integrity evidence. R5 Final input
+fingerprints: main TeX `4916d62c…` and ESM TeX `51018ded…`; the final artifact
+fingerprints (post-compilation) are recorded in `Artifact-Manifest.csv`, not here.
 
-Evidence types (per M12): analytic, synthetic-numerical, offline-recorded-replay,
-stochastic-kinematic, Gazebo-physics, external-dataset, host-runtime, illustration.
+Evidence types (per M12): analytic, synthetic-numerical, synthetic offline
+kinematic evaluation, offline-recorded-replay, stochastic-kinematic,
+Gazebo-physics, external-dataset, host-runtime, illustration.
 
 ## Main tables (10)
 
 See `Table-Reproduction-Map.md`. R2/R3 deltas: Table 6/7 paired statistics now
-Student-t (t(49)=2.0096); Table 8 unchanged (campaign `20261210T170000Z`);
+Student-t — Table 6 n=30 (t(29)=2.045230), Table 7 n=50 (t(49)=2.009575);
+Table 8 unchanged (campaign `20261210T170000Z`);
 Table 10 author-reprocessing (30/30 non-timing cells cross-checked).
 
 ## ESM tables (S1–S32)
@@ -20,7 +22,7 @@ Table 10 author-reprocessing (30/30 non-timing cells cross-checked).
 |---|---|---|---|
 | S1 (method summary) | analytic/qualitative | citation map; `DOI-Audit.csv`, `R2-F5-DOI-resolved.csv` | verified |
 | S4 (arc validation) | synthetic-numerical | `reproduce_F1_S4b.py`; `remote_F1_S4b.txt` (q_cont) | PASS |
-| S5 (corridor offline) | offline-recorded-replay | `benchmark_m7_corridor.py`; `R7-corridor-reproduction-remote.txt`; `R7-corridor-cutoff-audit.md` | PASS (1 cell: sweep-angle clearance range UNKNOWN cause, min matches) |
+| S5 (corridor offline) | synthetic offline kinematic evaluation | `benchmark_m7_corridor.py`; `R7-corridor-reproduction-remote.txt`; `R7-corridor-cutoff-audit.md` | PASS (1 cell: sweep-angle clearance range UNKNOWN cause, min matches) |
 | S6 (long traces) | stochastic-kinematic | `benchmark_m10_longtimeout.py`; `remote_s19.txt` | PASS |
 | S8/S12/S20/S21 (families) | synthetic-numerical | `benchmark_e4_trajectories.py`, `benchmark_e3_frontier.py`; `reproduce_F3_S21.py`; `R2-F3-S21-108records-remote.csv` | PASS (18 geometries / 36 signal configs) |
 | S10 (stream stability) | analytic/numerical | `verify_long_stream_stability.py`; `remote_s10.txt` | PASS |
@@ -50,6 +52,34 @@ Table 10 author-reprocessing (30/30 non-timing cells cross-checked).
 S19=17, S15=13, S28=6) resolved to current-engine values; 2 S28 gyro-bias cells
 were false positives (reproduce exactly). Cause status: S15/S19/S28 = HYPOTHESIS
 (two-state refactor `d186136`, not run at pre-refactor commit); S18/S5 = UNKNOWN.
+
+## Per-run outputs
+
+Direct links to the archived per-run records (all in this `verification/`
+directory except Table 7):
+
+| Table(s) | Archived per-run source | Rows / scope |
+|---|---|---|
+| Table 6 | [Table6-perrun-R4.csv](Table6-perrun-R4.csv) | 600 |
+| Table 7 | [bench_data/two_state_runs.csv](https://github.com/dungltr/DreamRobot/blob/84a2798cd46565b3dd72f9210511a7f5f7f1cf1e/bench_data/two_state_runs.csv) (pinned historical commit) | 300 |
+| S5 | [S5-prefix-audit-R4.csv](S5-prefix-audit-R4.csv), [R7-corridor-reproduction-remote.txt](R7-corridor-reproduction-remote.txt) | 80 configs; prefix vs log match |
+| S15 | [S15-perrun-R4.csv](S15-perrun-R4.csv) | 400 |
+| S16 | [S16-perrun-R5.csv](S16-perrun-R5.csv) | 300 |
+| S18 | [S18-perrun-R4.csv](S18-perrun-R4.csv) | 1800 (3 worlds × 12 methods × 50) |
+| S19 | [S19-perrun-R4.csv](S19-perrun-R4.csv) | 300 pairs |
+| S24 | [S24-perrun-R4.csv](S24-perrun-R4.csv) | 150 |
+| S25 | [S25-perrun-R4.csv](S25-perrun-R4.csv) | 300 |
+| S26/S27 | [S26S27-perrun-R4.csv](S26S27-perrun-R4.csv) | 3150 |
+| S28 | [S28-perrun-R4.csv](S28-perrun-R4.csv) | 550 |
+| S21 | [R2-F3-S21-108records-remote.csv](R2-F3-S21-108records-remote.csv) | 108 |
+| CI corrections | [CI-Audit-R5.csv](CI-Audit-R5.csv) | 5 cells |
+
+Total 7550 rows across nine R4/R5 CSV groups; this is not 7550 independent
+experiments. Table 7, S21 and S5 are supplementary sources, not counted into a
+sum of independent runs. S18 matched-budget SQUISH-E is not part of the 1800
+Monte-Carlo rows and has its own source. S13, the S25 export script and the S19
+completion/timeout flags are noted with their limits where evidence is
+incomplete, not marked fully verified.
 
 ## Statistics
 

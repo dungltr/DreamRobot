@@ -37,8 +37,15 @@ factor. Affected cells (S16, n=50): B DREAM `0.413±0.027→0.028`, C baseline
 `0.100±0.010→0.011`, C DREAM `0.453±0.057→0.058`. S25 already used Student-t.
 `benchmark_baselines_gazebo.py` and `benchmark_m11_vslam_frame.py` still use
 `z=1.96`; the S18/S25 table CI values were therefore recomputed with Student-t
-before being treated as matching (documented in the cell audit).
+before being treated as matching (documented in the cell audit and
+`CI-Audit-R5.csv`). Five CI cells changed at R5 (R4 → R5 Final):
 
-`benchmark_baselines_gazebo.py` still uses `z=1.96`; recomputing with Student-t
-changes one S18 cell (B Douglas--Peucker psi half-width `0.010 -> 0.011`); all other
-S18 cells are unchanged at their printed precision.
+| Cell | R4 | R5 Final |
+|---|---|---|
+| S18 C sweep-abs-angle heading RMSE | 0.036 ± 0.002 | 0.036 ± 0.001 |
+| S19 curved 40 m paired diff | −0.023 ± 0.012 | −0.023 ± 0.013 |
+| S19 curved 100 m paired diff | −0.063 ± 0.054 | −0.063 ± 0.056 |
+| S24 C raw DR | 90.6% ± 0.5% | 90.6% ± 0.6% |
+| S25 A corrected-map | 0.0534 ± 0.0072 | 0.0534 ± 0.0071 |
+
+These values are verified; no further correction is requested in this pass.

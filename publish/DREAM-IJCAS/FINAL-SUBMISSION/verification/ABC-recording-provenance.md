@@ -29,9 +29,9 @@ not conflated with the clean one.
 - `A_run1` and `A_run2` are byte-identical (disclosed in the manuscript, S8);
   they are **not** independent repetitions and are not used as evidence for the
   final trace.
-- No original rosbag, launch log, or recording logger for these three CSVs is
-  present in the repository. If the author retains them, they should be linked;
-  otherwise this is recorded as a **historical-origin limitation**.
+- The current repository contains the recording implementation; its identity
+  with the exact historical recording implementation has not been established.
+  The original recording-session logs and execution commit are unavailable.
 
 ## Consistency checks performed
 
