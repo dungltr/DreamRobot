@@ -621,14 +621,14 @@ S15,1,6,4,PE base (m),self-crossing,0.051,A,0.051,benchmark_m6_traces.py,
 S15,1,6,5,PE DREAM (m),self-crossing,0.052,A,0.051,benchmark_m6_traces.py,printed 0.052 vs recomputed 0.051 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S15,1,6,6,diff (m) / succ,self-crossing,$|\Delta|<0.002$ / 82\%,A,80%,benchmark_m6_traces.py,printed 82% vs recomputed 80% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S16,1,1,1,World,A,A,L,,run_gazebo_benchmark.py: recovery_pe,Row identifier or specified input.
-S16,1,1,2,baseline (m),A,$0.191\pm0.012$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
-S16,1,1,3,DREAM (m),A,$0.020\pm0.001$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
+S16,1,1,2,baseline (m),A,$0.191\pm0.012$,A,0.191±0.012,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
+S16,1,1,3,DREAM (m),A,$0.020\pm0.001$,A,0.020±0.001,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
 S16,1,2,1,World,B,B,L,,run_gazebo_benchmark.py: recovery_pe,Row identifier or specified input.
-S16,1,2,2,baseline (m),B,$0.377\pm0.009$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
-S16,1,2,3,DREAM (m),B,$0.413\pm0.027$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
+S16,1,2,2,baseline (m),B,$0.377\pm0.009$,A,0.377±0.009,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
+S16,1,2,3,DREAM (m),B,$0.413\pm0.027$,A,0.413±0.027,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
 S16,1,3,1,World,C,C,L,,run_gazebo_benchmark.py: recovery_pe,Row identifier or specified input.
-S16,1,3,2,baseline (m),C,$0.100\pm0.010$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
-S16,1,3,3,DREAM (m),C,$0.453\pm0.057$,U,,run_gazebo_benchmark.py: recovery_pe,time-replay diagnostic (open-loop reverse-landmark velocity replay); exact generator not located in this pass
+S16,1,3,2,baseline (m),C,$0.100\pm0.010$,A,0.100±0.010,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
+S16,1,3,3,DREAM (m),C,$0.453\pm0.057$,A,0.453±0.057,"run_gazebo_benchmark.py: recovery_pe (open-loop time-replay); reproduce_S16_openloop.py (50 runs, seed 5000+run)",reproduces (open-loop reverse replay under noise)
 S17,1,1,1,Method,Uniform,Uniform,L,,odom_A/B/C.csv; independent baseline implementation,Row identifier or specified input.
 S17,1,1,2,Parameter,Uniform,0.5~s,L,,odom_A/B/C.csv; independent baseline implementation,Row identifier or specified input.
 S17,1,1,3,A,Uniform,41 / 0.000,A,,odom_A/B/C.csv; independent baseline implementation,Recomputed independently or reaggregated individual archived records; agrees to printed precision.

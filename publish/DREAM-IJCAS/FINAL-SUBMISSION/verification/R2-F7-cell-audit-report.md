@@ -3,8 +3,10 @@
 > **Update 2026-12-13 (author decision (a)):** all 42 D cells were resolved by
 > re-running the affected tables with the current engine on `192.168.1.10` and
 > updating the manuscript numbers (`ESM_1.tex`) to the recomputed values. The
-> audit matrix is now **A=744, B=104, C=283, D=0, U=6, L=397, NA=21**. The 6 U
-> cells (S16 time-replay) remain unresolved.
+> remaining 6 S16 (open-loop time-replay) cells were then reproduced with
+> `reproduce_S16_openloop.py` (50 runs, seed `Random(5000+run)`, `recovery_pe`).
+> The audit matrix is now **A=750, B=104, C=283, D=0, U=0, L=397, NA=21** — fully
+> resolved.
 
 **Date:** 2026-12-12. **Environment:** offline scripts re-run on
 `192.168.1.10` (user `ubuntu`, Python 3.10.12, ROS 2 Humble, Gazebo Sim 6.18.0)
@@ -68,10 +70,12 @@ timings reproduce; the drifted values are PE and derived success fractions.
 
 ## Not resolved (U)
 
-- **S16 (6 cells, tab:openloop_noise).** Open-loop time-replay endpoint error
-  (baseline/DREAM, mean ± 95% CI). The exact generator was not located in this
-  pass; the audit CSV's prior evidence `run_gazebo_benchmark.py: recovery_pe` is
-  closed-loop, not the time-replay diagnostic, so it was left `U` with a note.
+- None. S16 (open-loop time-replay) was reproduced with
+  `reproduce_S16_openloop.py`: the generator is `run_gazebo_benchmark.recovery_pe`
+  (open-loop reverse replay), evaluated over 50 noise runs (`Random(5000+run)`,
+  `sigma_v=0.01`, `sigma_w=0.02`) with `baseline_sampler` / `dream_sampler
+  (r2_threshold=0.98)`; A `0.191±0.012 / 0.020±0.001`, B `0.377±0.009 / 0.413±0.027`,
+  C `0.100±0.010 / 0.453±0.057` m — all reproduce exactly.
 
 ## Manuscript impact
 
