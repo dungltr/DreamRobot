@@ -13,10 +13,15 @@
 
 ## Download / redistribution
 
-- **Canonical download URL: to be confirmed by the author.** The raw CLF file is
-  not re-distributed in this repository; a redistribution license/terms statement
-  was not located. Until the author provides the verified download URL and access
-  date, the retrieval record is recorded as **URL unverified** (not a fake URL).
+- **Canonical download URL (verified 2026-12-13):**
+  `https://www.ais.uni-bonn.de/~holz/spmicp/files/intel.clf`
+  (dataset page `https://www.ais.uni-bonn.de/~holz/spmicp/`, author Dirk Hähnel).
+- **Verified:** downloaded 16,433,447 bytes; SHA-256
+  `8db0ad6231b48bad4118e6a2dc78e83213b2c306be3b4ed80a90969891abfe7b` — matches the
+  archived `bench_data/real_intel/intel.clf` exactly.
+- The IPB datasets index `https://www.ipb.uni-bonn.de/datasets/index.html` links
+  to the dataset (HTTP 200). No redistribution license/terms statement was found
+  on the page; the raw CLF is not re-distributed in this repository.
 
 ## Parser record
 
