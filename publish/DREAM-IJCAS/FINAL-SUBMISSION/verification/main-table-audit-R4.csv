@@ -1,0 +1,11 @@
+table_id,title,evidence_type,source_script,input,verification_level,status,notes
+1,DR/PE waypoint reduction,offline recorded replay,run_gazebo_benchmark.py --compare; benchmark_baselines_gazebo.py,bench_data/odom_A/B/C.csv,recomputed,MATCH,"raw 9/2,26/8,33/3; stored 11/3,28/9,35/4; DR 72.7/67.9/88.6%"
+2,Return-path quality,offline recorded replay,benchmark_return_safety.py,bench_data/odom_A/B/C.csv,cross-checked,MATCH,DREAM lateral/endpoint; baseline not fully re-run
+3,Missed events / flush,synthetic numerical,benchmark_missed_event.py; benchmark_long_curve_dmax.py,missed_event_map.csv; long_curve_dmax.csv,cross-checked,MATCH,rounding corrected
+4,Matched budget,offline recorded replay,benchmark_speed_channel.py; benchmark_matched_budget.py,bench_data/odom_B/C.csv,recomputed,MATCH,6 DREAM rows recomputed
+5,Time-aware baselines,offline recorded replay,benchmark_e3_timeaware.py,bench_data/odom_B/C.csv,cross-checked,MATCH,SQUISH-E C 0.110481->0.110
+6,Temporal ablation MC1,synthetic numerical,benchmark_mc1_speedprofiles.py,mc1_speedprofiles_stats.csv,cross-checked,MATCH,factors 1.17-3.09 median 1.66
+7,Two-state noise,stochastic kinematic,run_gazebo_benchmark.py (noise robustness),two_state_runs.csv (300 rows),recomputed,MATCH,Student-t t(49)=2.0096
+8,Corridor (Gazebo),Gazebo physics,run_headless_auto_test.py + controller,campaign_20261210T170000Z,recomputed,MATCH,GT 0.05537/0.00388/0.05557/0.05548; settle 0.02888 separate
+9,Runtime,host runtime,benchmark_e4_runtime.py,e4_runtime.csv,cross-checked,MATCH,historical timing; host-dependent
+10,Intel,external dataset,benchmark_real_intel_comparison.py,bench_data/real_intel/intel.clf,author reprocessing,MATCH,30/30 non-timing cells cross-checked
