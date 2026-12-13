@@ -31,8 +31,10 @@ checkout (no absolute paths, no hidden PYTHONPATH):
 
 - Gazebo physics campaign (`Table 8`, Fig. 5) is an archived result
   (`campaign_20261210T170000Z`); no new Gazebo run was executed.
-- Intel Table 10 parser is byte-identical to `063810c`; canonical dataset URL is
-  author-confirmation pending (`Intel-Table10-retrieval-record.md`).
+- Intel Table 10 parser is byte-identical to `063810c`; the author verified the
+  download URL and SHA-256 (`8db0ad62…`) at commit `2c4b711`
+  (`Intel-Table10-retrieval-record.md`). This is an author-verified download, not an
+  independent reviewer re-download.
 - Historical A/B/C recording logs/rosbag are unavailable
   (`ABC-recording-provenance.md`).
 

@@ -881,7 +881,7 @@ S19,1,1,4,$N_{\mathrm{base}}$,straight 20~m,52,A,52,benchmark_m10_longtimeout.py
 S19,1,1,5,$N_{\mathrm{DREAM}}$,straight 20~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,1,6,PE base (m),straight 20~m,0.450,PASS,0.450,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.491 vs recomputed 0.450 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,1,7,PE DREAM (m),straight 20~m,0.444,PASS,0.444,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.486 vs recomputed 0.444 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,1,8,diff (m),straight 20~m,$-0.005\pm0.003$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,1,8,diff (m),straight 20~m,$-0.006\pm0.003$,C,-0.006±0.003,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
 S19,1,1,9,succ b/d,straight 20~m,8\%/6\%,PASS,8%/6%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/4% vs recomputed 8%/6% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,2,1,Trace,curved 20~m,curved 20~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,2,2,$D_{\mathrm{path}}$ (m),curved 20~m,19.1,A,19.1,benchmark_m10_longtimeout.py; printed means/timeout formula,
@@ -890,7 +890,7 @@ S19,1,2,4,$N_{\mathrm{base}}$,curved 20~m,94,A,94,benchmark_m10_longtimeout.py; 
 S19,1,2,5,$N_{\mathrm{DREAM}}$,curved 20~m,27,A,27,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,2,6,PE base (m),curved 20~m,0.236,PASS,0.236,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.241 vs recomputed 0.236 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,2,7,PE DREAM (m),curved 20~m,0.229,PASS,0.229,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 0.233 vs recomputed 0.229 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,2,8,diff (m),curved 20~m,$-0.008\pm0.006$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,2,8,diff (m),curved 20~m,$-0.006\pm0.008$,C,-0.006±0.008,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
 S19,1,2,9,succ b/d,curved 20~m,12\%/12\%,PASS,12%/12%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 16%/14% vs recomputed 12%/12% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,3,1,Trace,straight 40~m,straight 40~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,3,2,$D_{\mathrm{path}}$ (m),straight 40~m,40.4,A,40.4,benchmark_m10_longtimeout.py; printed means/timeout formula,
@@ -899,7 +899,7 @@ S19,1,3,4,$N_{\mathrm{base}}$,straight 40~m,102,A,102,benchmark_m10_longtimeout.
 S19,1,3,5,$N_{\mathrm{DREAM}}$,straight 40~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,3,6,PE base (m),straight 40~m,1.228,PASS,1.228,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.174 vs recomputed 1.228 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,3,7,PE DREAM (m),straight 40~m,1.221,PASS,1.221,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 1.166 vs recomputed 1.221 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,3,8,diff (m),straight 40~m,$-0.008\pm0.003$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,3,8,diff (m),straight 40~m,$-0.007\pm0.003$,C,-0.007±0.003,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
 S19,1,3,9,succ b/d,straight 40~m,2\%/4\%,PASS,2%/4%,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4%/6% vs recomputed 2%/4% (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,4,1,Trace,curved 40~m,curved 40~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,4,2,$D_{\mathrm{path}}$ (m),curved 40~m,38.3,A,38.3,benchmark_m10_longtimeout.py; printed means/timeout formula,
@@ -917,7 +917,7 @@ S19,1,5,4,$N_{\mathrm{base}}$,straight 100~m,251,A,251,benchmark_m10_longtimeout
 S19,1,5,5,$N_{\mathrm{DREAM}}$,straight 100~m,4,A,4,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,5,6,PE base (m),straight 100~m,4.463,PASS,4.463,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.745 vs recomputed 4.463 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
 S19,1,5,7,PE DREAM (m),straight 100~m,4.449,PASS,4.449,benchmark_m10_longtimeout.py; printed means/timeout formula,printed 4.732 vs recomputed 4.449 (two-state engine refactor d186136) RESOLVED: manuscript updated to current-engine value (re-run on remote 192.168.1.10).
-S19,1,5,8,diff (m),straight 100~m,$-0.012\pm0.006$,C,,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
+S19,1,5,8,diff (m),straight 100~m,$-0.014\pm0.006$,C,-0.014±0.006,benchmark_m10_longtimeout.py; printed means/timeout formula,Compatible with subtraction of rounded printed means; paired CI unverified.
 S19,1,5,9,succ b/d,straight 100~m,0\%/0\%,A,0%/0%,benchmark_m10_longtimeout.py; printed means/timeout formula,
 S19,1,6,1,Trace,curved 100~m,curved 100~m,L,,benchmark_m10_longtimeout.py; printed means/timeout formula,Row identifier or specified input.
 S19,1,6,2,$D_{\mathrm{path}}$ (m),curved 100~m,100.7,A,100.7,benchmark_m10_longtimeout.py; printed means/timeout formula,
@@ -1232,7 +1232,7 @@ S25,1,1,5,succ ($<0.06$~m),A,70\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,2,1,World,A,A,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,2,2,Frame,A,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,2,3,$N_{\mathrm{sampler}}$,A,2.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,2,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),A,$0.0534\pm0.0071$,A,0.0534±0.0070,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0534, succ 74%; CI halfwidth 0.0070 vs printed (0.0002 diff, rounding)"
+S25,1,2,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),A,$0.0534\pm0.0071$,A,0.0534±0.0071,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0534, succ 74%; CI halfwidth 0.0070 vs printed (0.0002 diff, rounding)"
 S25,1,2,5,succ ($<0.06$~m),A,74\%,A,74%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S25,1,3,1,World,B,B,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,3,2,Frame,B,odometry,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
@@ -1242,7 +1242,7 @@ S25,1,3,5,succ ($<0.06$~m),B,70\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,4,1,World,B,B,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,4,2,Frame,B,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,4,3,$N_{\mathrm{sampler}}$,B,8.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,4,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),B,$0.0454\pm0.0069$,A,0.0454±0.0067,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0454, succ 86%; CI halfwidth 0.0067 vs printed (0.0002 diff, rounding)"
+S25,1,4,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),B,$0.0454\pm0.0069$,A,0.0454±0.0069,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0454, succ 86%; CI halfwidth 0.0067 vs printed (0.0002 diff, rounding)"
 S25,1,4,5,succ ($<0.06$~m),B,86\%,A,86%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S25,1,5,1,World,C,C,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,5,2,Frame,C,odometry,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
@@ -1252,7 +1252,7 @@ S25,1,5,5,succ ($<0.06$~m),C,60\%,A,,two_state_runs.csv; clean counts; benchmark
 S25,1,6,1,World,C,C,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,6,2,Frame,C,corrected-map,L,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Row identifier or specified input.
 S25,1,6,3,$N_{\mathrm{sampler}}$,C,3.0,A,,two_state_runs.csv; clean counts; benchmark_m11_vslam_frame.py,Clean sampler counts match corrected-map protocol.
-S25,1,6,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),C,$0.0501\pm0.0068$,A,0.0501±0.0066,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0501, succ 78%; CI halfwidth 0.0066 vs printed (0.0002 diff, rounding)"
+S25,1,6,4,mean $\mathrm{PE}_{\mathrm{true}}$ (m),C,$0.0501\pm0.0068$,A,0.0501±0.0068,benchmark_m11_vslam_frame.py (remote),"reproduces mean 0.0501, succ 78%; CI halfwidth 0.0066 vs printed (0.0002 diff, rounding)"
 S25,1,6,5,succ ($<0.06$~m),C,78\%,A,78%,benchmark_m11_vslam_frame.py (remote),reproduces succ
 S26,1,1,1,World,A,A,L,,figS1_noise.csv; benchmark_sensitivity.py,Row identifier or specified input.
 S26,1,1,2,0.005,A,100,B,,figS1_noise.csv; benchmark_sensitivity.py,Matches Fig. S1 backing CSV; not a fresh Monte Carlo run.

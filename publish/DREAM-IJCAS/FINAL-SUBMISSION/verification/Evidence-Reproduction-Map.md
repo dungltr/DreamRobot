@@ -2,8 +2,8 @@
 
 Complements `Table-Reproduction-Map.md` (main tables 1–10). This map covers the
 ESM tables and figures with the R2/R3 data-integrity evidence, pinned to
-commit `eb23199` (evidence, R5) / manuscript TeX hashes `a87ba660…` (main) and
-`51018ded…` (ESM, R5).
+commit `eb23199` (evidence, R5) / manuscript TeX hashes `76731057…` (main) and
+`51018ded…` (ESM, R5) — R5 input fingerprints.
 
 Evidence types (per M12): analytic, synthetic-numerical, offline-recorded-replay,
 stochastic-kinematic, Gazebo-physics, external-dataset, host-runtime, illustration.
@@ -25,7 +25,7 @@ Table 10 author-reprocessing (30/30 non-timing cells cross-checked).
 | S8/S12/S20/S21 (families) | synthetic-numerical | `benchmark_e4_trajectories.py`, `benchmark_e3_frontier.py`; `reproduce_F3_S21.py`; `R2-F3-S21-108records-remote.csv` | PASS (18 geometries / 36 signal configs) |
 | S10 (stream stability) | analytic/numerical | `verify_long_stream_stability.py`; `remote_s10.txt` | PASS |
 | S15 (independent traces) | stochastic-kinematic | `benchmark_m6_traces.py`; `remote_s15.txt` | PASS |
-| S16 (time replay) | stochastic-kinematic | `reproduce_S16_openloop.py` (Student-t); `remote_S16.txt` | PASS |
+| S16 (time replay) | stochastic-kinematic | `reproduce_S16_openloop.py` (Student-t); `S16-perrun-R5.csv` (300 obs) | PASS |
 | S18 (baselines MC) | offline-recorded-replay | `benchmark_baselines_gazebo.py --mc --runs 50`; `remote_s18.txt` | PASS (swing-inspired 3 cells UNKNOWN cause) |
 | S19 (long timeout) | stochastic-kinematic | `benchmark_m10_longtimeout.py`; `remote_s19.txt` | PASS |
 | S24/S26/S27 (sensitivity) | stochastic-kinematic | `benchmark_sensitivity.py`; `R7-sensitivity-denominators-remote.csv` | PASS (0/3150 excluded) |
