@@ -1,0 +1,20 @@
+wrote /home/ubuntu/codewhale_recoveryRobotDREAM/R2-F3-S21-108records-remote.csv (108 records)
+method                 family       N mean+/-std       path mean+/-std      e_s mean  
+DREAM tau=0.98         straight     3.166667±1.213352  0.000000±0.000000  0.035198
+DREAM tau=0.98         slalom       4.000000±2.000000  0.021422±0.005485  0.035198
+DREAM tau=0.98         gentle-arc   6.166667±4.258977  0.121306±0.154390  0.035198
+DREAM tau=0.98         s-curve      3.500000±1.500000  0.016387±0.006443  0.035198
+DREAM tau=0.98         l-turn       4.166667±1.213352  0.077663±0.048932  0.035198
+DREAM tau=0.98         figure-eight 14.166667±1.213352  0.045596±0.002366  0.025851
+abs+speed theta=1.5    straight     3.166667±1.213352  0.000000±0.000000  0.035198
+abs+speed theta=1.5    slalom       5.500000±0.763763  0.026276±0.007504  0.032708
+abs+speed theta=1.5    gentle-arc   6.166667±4.258977  0.121306±0.154390  0.035198
+abs+speed theta=1.5    s-curve      3.500000±1.500000  0.016387±0.006443  0.035198
+abs+speed theta=1.5    l-turn       4.166667±1.213352  0.087020±0.046266  0.035198
+abs+speed theta=1.5    figure-eight 12.000000±2.081666  0.072159±0.010752  0.031441
+OPW-TR eps=0.05        straight     2.000000±0.000000  0.000000±0.000000  0.039990
+OPW-TR eps=0.05        slalom       2.000000±0.000000  0.017684±0.003269  0.041414
+OPW-TR eps=0.05        gentle-arc   3.666667±0.471405  0.049560±0.000287  0.042922
+OPW-TR eps=0.05        s-curve      2.000000±0.000000  0.020885±0.005667  0.047703
+OPW-TR eps=0.05        l-turn       3.000000±0.000000  0.046796±0.001179  0.043321
+OPW-TR eps=0.05        figure-eight 12.000000±0.816497  0.049527±0.000367  0.029158

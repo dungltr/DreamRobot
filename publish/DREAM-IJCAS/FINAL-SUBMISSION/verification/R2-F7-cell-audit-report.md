@@ -5,6 +5,9 @@
 > updating the manuscript numbers (`ESM_1.tex`) to the recomputed values. The
 > remaining 6 S16 (open-loop time-replay) cells were then reproduced with
 > `reproduce_S16_openloop.py` (50 runs, seed `Random(5000+run)`, `recovery_pe`).
+> For full remote provenance, F1 (S4b), F3 (S21), F4b (denominators) and S16 were
+> additionally re-run on `192.168.1.10` via the committed `reproduce_*.py` scripts
+> (outputs in `f7-outputs/remote_*`); results are identical to the local runs.
 > The audit matrix is now **A=750, B=104, C=283, D=0, U=0, L=397, NA=21** — fully
 > resolved.
 
