@@ -8,7 +8,7 @@ baseline and DREAM landmark sets, and evaluate run_gazebo_benchmark.recovery_pe
 (open-loop reverse replay: pi-turn, then replay recorded linear velocity v_k
 for each inter-landmark duration T_k, steering toward the reversed heading
 psi_k+pi with a proportional rate command clamped to +-0.25 rad/s).
-Report mean +- 95% CI (z=1.96, ddof=1).
+Report mean +- 95% Student-t CI (t.ppf(0.975, n-1), ddof=1).
 
 Run: python3 reproduce_S16_openloop.py
 """

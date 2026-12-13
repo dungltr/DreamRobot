@@ -12,11 +12,13 @@ knowledge.
 | B | `bench_data/odom_B.csv` | 1346 | 4.026 | 26/8 | 28/9 |
 | C | `bench_data/odom_C.csv` | 1695 | 4.060 | 33/3 | 35/4 |
 
-CSV columns (5 fields, no header): `t, x, y, psi, s` (elapsed time, position,
-heading, cumulative progress). `s` is the accumulated path length (Euclidean
-increments between consecutive dense recorded positions); the clean
-reconstruction re-accumulates dense position increments rather than integrating
-velocity.
+CSV columns (5 fields, no header): `t, x, y, v, ω` — header timestamp (s),
+planar position (m), linear velocity `twist.linear.x` (m/s), angular velocity
+`twist.angular.z` (rad/s). `run_gazebo_benchmark.reconstruct(raw)` integrates ω
+(with the code's time guard) into heading ψ and accumulates Euclidean position
+increments into progress `s`, producing the reconstructed tuple
+`(t, x, y, ψ, s, v)`. The noisy reconstruction uses a different protocol and is
+not conflated with the clean one.
 
 ## Provenance
 
