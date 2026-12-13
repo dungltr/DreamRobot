@@ -1,9 +1,9 @@
-# Evidence-Reproduction-Map — DREAM–IJCAS (R4)
+# Evidence-Reproduction-Map — DREAM–IJCAS (R5)
 
 Complements `Table-Reproduction-Map.md` (main tables 1–10). This map covers the
 ESM tables and figures with the R2/R3 data-integrity evidence, pinned to
-commit `db4e4aa` (evidence) / manuscript TeX hashes `a87ba660…` (main) and
-`65b0a29a…` (ESM, R4).
+commit `eb23199` (evidence, R5) / manuscript TeX hashes `a87ba660…` (main) and
+`51018ded…` (ESM, R5).
 
 Evidence types (per M12): analytic, synthetic-numerical, offline-recorded-replay,
 stochastic-kinematic, Gazebo-physics, external-dataset, host-runtime, illustration.
