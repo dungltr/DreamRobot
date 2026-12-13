@@ -38,3 +38,7 @@ factor. Affected cells (S16, n=50): B DREAM `0.413±0.027→0.028`, C baseline
 `benchmark_baselines_gazebo.py` and `benchmark_m11_vslam_frame.py` still use
 `z=1.96`; the S18/S25 table CI values were therefore recomputed with Student-t
 before being treated as matching (documented in the cell audit).
+
+`benchmark_baselines_gazebo.py` still uses `z=1.96`; recomputing with Student-t
+changes one S18 cell (B Douglas--Peucker psi half-width `0.010 -> 0.011`); all other
+S18 cells are unchanged at their printed precision.
