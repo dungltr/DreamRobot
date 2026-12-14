@@ -19,7 +19,7 @@ Read-only git checks performed on the project checkout:
 | `git rev-parse 'v2.1-ijcas-submission^{commit}'` | `3937257c1402ea74ce3add072a238df9f9275a22` |
 | `git cat-file -t v2.1-ijcas-submission` | `tag` (annotated) |
 | Remote `refs/tags/v2.1-ijcas-submission` | tag object `62d7093053481111a4d4d6e007bf219b3e7e073b` → peeled `3937257c…` |
-| Local HEAD | `3937257c1402ea74ce3add072a238df9f9275a22` (= `origin/main`) |
+| Local HEAD (at the initial V5-01 check, 2026-12-14; historical, not the current HEAD) | `3937257c1402ea74ce3add072a238df9f9275a22` (= `origin/main` at that time) |
 
 The annotated tag resolves to the approved packaging commit; the tag object hash
 (`62d70930…`) is distinct from the commit SHA (`3937257c…`).
@@ -75,6 +75,45 @@ Execution-commit counts: `NOT_ESTABLISHED` 30, `N/A` 11 (analytic/inventory),
 `e8916e93882a1ad9e1d7443679a5373505750801` 1 (T8 physics), `UNKNOWN` 1 (T1
 historical recording). No execution commit is asserted without specific
 evidence; `NOT_ESTABLISHED` is used rather than fabricating a source.
+
+## 4b. F01–F07 provenance-index correction (2026-12-14)
+
+`Table-Engine-Provenance.csv` was corrected in this session to align its seed
+descriptions, source scripts, archive references and record counts with the
+existing benchmark implementations and archived outputs. Schema (18 columns),
+row count (43), unique keys, verification-level counts and execution-commit
+counts in §4 are unchanged.
+
+| ID | Key | Field(s) | Correction |
+|---|---|---|---|
+| F01 | `MAIN,T6,all` | `seed_policy` | `Random(5000+run)` → `Random(7000+run)` (matches `benchmark_mc1_speedprofiles.py:203` and `reproduce_Table6_perrun.py:17`) |
+| F01 | `MAIN,T6,all` | `archive_ref_commit` | → `f63942e4dec82040e32782d14282f124b754a2f1` |
+| F02 | `ESM,S13,all` | `evidence_type`, `seed_policy` | fixed-threshold comparison at similar mean counts; `Random(7000+run)` |
+| F03 | `ESM,S13,all` | `input_ref`, `output_path`, `archive_ref_commit`, `aggregation_ref`, `limitations` | both aggregate CSVs identified; `PARTIAL` retained |
+| F04 | `ESM,S18,all` | `seed_policy`, `archive_ref_commit`, `limitations` | 1800 MC + 3 deterministic rows (was "9"); archive `db4e4aaa…` |
+| F05 | `ESM,S24,all` | `script_path`, `script_ref_commit`, `engine_or_dependency_ref`, `input_ref`, `archive_ref_commit`, `aggregation_ref`, `seed_policy`, `limitations` | `run_gazebo_benchmark.py` + `reproduce_N06_perrun.py::export_S24` |
+| F06 | `ESM,S32,all` | `evidence_type`, `input_ref`, `output_path`, `limitations` | archived A/B/C replay + synthetic stress; output `NOT_ESTABLISHED` |
+| F07 | `ESM,S5/S16/S18/S24/S25/S26/S27` | `archive_ref_commit`; `ESM,S26/S27` `seed_policy` | verified snapshots; S26/S27 seed adds `Random(9000+run)` return stream |
+
+Archive files were re-checked read-only (each blob is identical between its
+cited snapshot and `f63f11515867972ce198a878056d1fb2a418b77e`). Data-row counts
+(header excluded):
+
+| Table | Archive file | Rows | Snapshot (full SHA) |
+|---|---|---:|---|
+| T6 | `Table6-perrun-R4.csv` | 600 | `f63942e4dec82040e32782d14282f124b754a2f1` |
+| S5 | `S5-prefix-audit-R4.csv` | 80 | `7abdfd582461682cc3901306a2cf61dad93c09c5` |
+| S15 | `S15-perrun-R4.csv` | 400 | `e218534867f2f1e9c845890362dc1f286f2425be` |
+| S16 | `S16-perrun-R5.csv` | 300 | `eb231999177855b09b0354498a3e4fc8dc011ce9` |
+| S18 | `S18-perrun-R4.csv` | 1800 | `db4e4aaa83969c53ee50f8b6c167a2eb987d31dd` |
+| S19 | `S19-perrun-R4.csv` | 300 | `db4e4aaa83969c53ee50f8b6c167a2eb987d31dd` |
+| S24 | `S24-perrun-R4.csv` | 150 | `db4e4aaa83969c53ee50f8b6c167a2eb987d31dd` |
+| S25 | `S25-perrun-R4.csv` | 300 | `02c36edfb141fe55ef95a1eae962c3a722b9ccb0` |
+| S26/S27 | `S26S27-perrun-R4.csv` | 3150 | `7abdfd582461682cc3901306a2cf61dad93c09c5` |
+| S28 | `S28-perrun-R4.csv` | 550 | `e218534867f2f1e9c845890362dc1f286f2425be` |
+
+Full field-by-field old→new diffs, before/after hashes, the frozen-tag check and
+the residual limitations are recorded in `V5-PROVENANCE-FIX-ACCEPTANCE.md`.
 
 ## 5. README / Table 8 clarification (V5-03)
 
