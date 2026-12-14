@@ -25,9 +25,10 @@ and does not execute any benchmark. Version entries carry an evidence type:
 
 ## 2. Working-directory and path conventions
 
-- Repo root is located from each script via `Path(__file__)`-based resolution;
-  the clean-checkout report states the offline wrappers use no absolute paths and
-  no hidden `PYTHONPATH`.
+- The audited verification wrappers use `Path(__file__)`-based repository-root
+  resolution as documented in the clean-checkout report. Some legacy benchmark
+  scripts use repository-relative paths (e.g., `benchmark_gapsplit_arc.py`) and
+  should be invoked from the repository root.
 - ROS workspaces use `source /opt/ros/humble/setup.bash` then
   `source install/setup.bash` (see the project README §1.3).
 
