@@ -78,3 +78,16 @@ the unavailable earlier historical logs. The execution and archival commits have
 distinct roles; the Auto-2 settle diagnostic remains separate. The post-freeze
 documentation clarifies this wording without altering numerical results or the
 frozen tag.
+
+## Response E — Post-freeze provenance index correction
+
+After the frozen V4 submission, the supplementary provenance index
+`Table-Engine-Provenance.csv` was corrected (F01–F07) to align its seed
+descriptions, source scripts, archive references and record counts with the
+benchmark implementations and archived outputs, without changing any manuscript,
+code, data, seed, log, figure, benchmark, or tag. The corrected provenance
+index (together with the synced `V5-PROVENANCE-VERIFICATION.md`) is committed
+as `45571470754d296f1f03b7889de25fc7ad6fe3c9`; the field-by-field diff,
+before/after hashes, the unchanged V4 manuscript fingerprints and the residual
+limitations are recorded in `V5-PROVENANCE-FIX-ACCEPTANCE.md`. The frozen V4
+manuscript artifacts and the submission tag remain unchanged.
