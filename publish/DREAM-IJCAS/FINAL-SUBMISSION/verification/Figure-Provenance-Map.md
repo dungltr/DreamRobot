@@ -15,12 +15,12 @@ Fig. S2 = two panels).
 - Pinned data/script snapshot for regeneration: `bb8e9d3c31ddf74e57943d87901be593f2fd40d0`
 - Physics archive for Fig. 5: `a2a59b1dbfecf0baa6a7110c8f055543df1eaeb1` (execution `e8916e93882a1ad9e1d7443679a5373505750801`)
 
-Columns: `figure_id | manuscript_pdf_name | generator_path | generator_commit | generator_role | data_path | data_commit | source_sha256 | backing_path | output_sha256 | evidence_link | verification_level | limitations`.
+Columns: `figure_id | manuscript_pdf_name | generator_path | generator_commit | generator_role | data_path | data_commit | source_git_blob_sha1 | backing_path | output_sha256 | evidence_link | verification_level | limitations`.
 
-| figure_id | manuscript_pdf_name | generator_path | generator_commit | generator_role | data_path | data_commit | source_sha256 | backing_path | output_sha256 | evidence_link | verification_level | limitations |
+| figure_id | manuscript_pdf_name | generator_path | generator_commit | generator_role | data_path | data_commit | source_git_blob_sha1 | backing_path | output_sha256 | evidence_link | verification_level | limitations |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Fig 1 | `fig1_Architecture_new2.pdf` | NOT_ESTABLISHED | N/A | author-supplied figure | N/A | N/A | N/A | N/A | `57b227bcb9a8579eaa91667f718c46c511164fd89941a86e8381ea620870459d` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | PARTIAL | Exact TikZ source unresolved; `source_data/Architecture_earlier_reference.tex` is a legacy reference, not the exact source of this PDF. |
-| Fig 2 | `fig2_linearity.pdf` | `make_figures.py` (analytic linearity) | `bb8e9d3c…` | reproduction script (analytic-numeric) | N/A (illustrative) | N/A | N/A | `fig1_illustrative_points.csv` | `7c3184fb7f265b1833e689ce654600d174482a959d0caa3306e92bfb22cb661d` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | CROSS_CHECKED | Illustrative point clouds, not experimental data. |
+| Fig 1 | `fig2_linearity.pdf` | `make_figures.py` (analytic linearity) | `bb8e9d3c…` | reproduction script (analytic-numeric) | N/A (illustrative) | N/A | N/A | `fig1_illustrative_points.csv` | `7c3184fb7f265b1833e689ce654600d174482a959d0caa3306e92bfb22cb661d` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | CROSS_CHECKED | Illustrative point clouds, not experimental data. |
+| Fig 2 | `fig1_Architecture_new2.pdf` | NOT_ESTABLISHED | N/A | author-supplied figure | N/A | N/A | N/A | N/A | `57b227bcb9a8579eaa91667f718c46c511164fd89941a86e8381ea620870459d` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | PARTIAL | Exact TikZ source unresolved; `source_data/Architecture_earlier_reference.tex` is a legacy reference, not the exact source of this PDF. |
 | Fig 3a | `fig3_reconstruction.pdf` | `make_figures.py` / `render_verified_backing.py` | `bb8e9d3c…` / `0758ff1…` | reproduction script (offline heading from recorded angular-rate odometry) | `bench_data/odom_C.csv` | `bb8e9d3c…` | `fc7cc29f4c5b305ed103dad6b149d58693ff4913` | `fig3a_heading.csv`; `fig3_landmark_exact.csv` | `9ce28abc6b9683cb5efe5cbd44f00655dcb6fbd564df3ad081447957ee4f80c2` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | CROSS_CHECKED | Dense World-C display coordinates use a 1e-6-unit transport (all samples, no resampling); not physics GT. |
 | Fig 3b | `fig7_landmarks.pdf` | `make_figures.py` / `render_verified_backing.py` | `bb8e9d3c…` / `0758ff1…` | reproduction script (offline raw landmark selection) | `bench_data/odom_C.csv` | `bb8e9d3c…` | `fc7cc29f4c5b305ed103dad6b149d58693ff4913` | `fig3b_recorded_positions.csv`; `fig3_landmark_exact.csv` | `da75f00fb80087553b37aa64d89d81f160b8d78c261bb24592aada2fe60c88ea` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | CROSS_CHECKED | Offline selection only; not physics GT. |
 | Fig 3c | `fig8_return_path.pdf` | `make_figures.py::_replay_path_closed_loop` / `render_verified_backing.py` | `bb8e9d3c…` / `0758ff1…` | reproduction script (offline position-only kinematic return) | `bench_data/odom_C.csv` | `bb8e9d3c…` | `fc7cc29f4c5b305ed103dad6b149d58693ff4913` | `fig3b_recorded_positions.csv`; `fig3c_kinematic_return.csv` | `2116449ecfc99f7c483f1c008df13080940e78f67d8143500821a00ef365450d` | `Figures/DREAM-Figure-Audit/evidence/FIGURE-PROVENANCE.csv` | CROSS_CHECKED | Kinematic replay from exact knots; not physics GT. |
@@ -38,8 +38,9 @@ Columns: `figure_id | manuscript_pdf_name | generator_path | generator_commit | 
   The three root-level `make_corridor_figure*.py` scripts are **historical
   kinematic/illustration** scripts that write `fig9_corridor_demo*.pdf`; they are
   retained and are **not** the current Fig. 5 generator.
-- `source_sha256` values for odometry inputs are Git blob SHA-1 (pinned in
-  `Figures/DREAM-Figure-Audit/evidence/source_blob_manifest.csv` at `bb8e9d3c…`),
-  distinct from the SHA-256 of the rendered PDFs.
+- Source Git blob SHA-1 identifiers refer to Git objects at the cited data
+  snapshots and are distinct from SHA-256 fingerprints of rendered PDF bytes.
+  No exact byte-identical figure regeneration is asserted solely on the basis
+  of a matching source identifier.
 - All 10 inserted PDFs are present in `publish/DREAM-IJCAS/figures/` and their
   SHA-256 values match the Figure Audit `FIGURE-PROVENANCE.csv`.

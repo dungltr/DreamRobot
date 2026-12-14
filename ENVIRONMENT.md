@@ -18,7 +18,7 @@ and does not execute any benchmark. Version entries carry an evidence type:
 | Offline benchmark scripts (local) | Python | 3.12.3 | `clean-checkout-report.md` | documented historical | Deterministic seeded tables byte-identical to remote; not a claim about non-deterministic paths |
 | ROS 2 middleware | ROS 2 | Humble | `clean-checkout-report.md`; `install/` setup files | documented historical | S5 (`benchmark_m7_corridor.py`) needs the transitive `rclpy` import; offline replay itself is kinematic |
 | Gazebo simulator | Gazebo Sim (Fortress) | 6.18.0 | `clean-checkout-report.md` | documented historical | Physics campaign (Table 8 / Fig. 5) is archived; no new Gazebo run was executed |
-| ROS packages | `vslam_recovery_core`, `recovery_interfaces` | — | `src/*/package.xml` | current observation | Each `package.xml` declares `<license>Apache-2.0</license>`; this is per-package metadata, not a repository-wide license grant (see §2) |
+| ROS packages | `vslam_recovery_core`, `recovery_interfaces` | — | `src/*/package.xml` | current observation | Each `package.xml` declares `<license>Apache-2.0</license>`; this is per-package metadata, not a repository-wide license grant (see §3) |
 | Figure generation | numpy, pandas, matplotlib | unpinned | `Figures/DREAM-Figure-Audit/README.md` (regeneration command `pip install numpy pandas matplotlib`) | suggested installation | No historical version pin recorded |
 | This inspection host | Python | 3.12.3 | `python3 --version` | current observation | Present-time observation only, not evidence of the historical recording environment |
 | This inspection host | numpy / pandas / matplotlib / scipy / yaml | present | static `importlib.util.find_spec` | current observation | Presence is not a version pin |

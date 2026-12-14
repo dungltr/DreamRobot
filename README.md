@@ -56,7 +56,7 @@ and the byte length + SHA-256 of the four manuscript files are recorded in
 
 - Frozen V4: https://github.com/dungltr/DreamRobot/tree/v2.1-ijcas-submission (commit `3937257c1402ea74ce3add072a238df9f9275a22`).
 - V5 (accepted post-freeze verification): https://github.com/dungltr/DreamRobot/tree/ffb8034b2780597f00ff6d1a35c722c1602fcef9/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification
-- V5.1 (this documentation revision): https://github.com/dungltr/DreamRobot/tree/44a6cacbb326abfe883b3324dd6da833ae68494c/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification — see `V5.1-ACCEPTANCE.md`.
+- V5.1 documentation and acceptance: [verification records](https://github.com/dungltr/DreamRobot/tree/900a5da202088a3295c4b27a4eb5265fac9f5043/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification), including [V5.1-ACCEPTANCE.md](https://github.com/dungltr/DreamRobot/blob/900a5da202088a3295c4b27a4eb5265fac9f5043/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/V5.1-ACCEPTANCE.md).
 
 ---
 
