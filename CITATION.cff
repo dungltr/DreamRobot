@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use DREAM in your research, please cite this software."
+title: "DREAM: Dual-Linearity Event-Triggered Odometry Compression for Recovery-Oriented Mobile Robot Path Recording"
+type: software
+authors:
+  - family-names: Le
+    given-names: Trung-Dung
+repository-code: "https://github.com/dungltr/DreamRobot"
+keywords:
+  - robotics
+  - odometry compression
+  - event-triggered sampling
+  - path recording

@@ -46,11 +46,17 @@ The manuscript reports the benchmark snapshot `84a2798cd46565b3dd72f9210511a7f5f
 - Archived noise runs: `bench_data/two_state_runs.csv`. Do not claim that aggregate command output reproduces the archived file byte-for-byte without verification.
 
 **Submission snapshot:** the IJCAS V4 submission is versioned in this repository;
-the frozen entry point is the Git tag `v2.1-ijcas-submission` (pending author
-approval). The table/figure evidence map is
+the frozen entry point is the Git tag `v2.1-ijcas-submission` (created and approved
+per the V4 acceptance record). The table/figure evidence map is
 `publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/Evidence-Reproduction-Map.md`,
 and the byte length + SHA-256 of the four manuscript files are recorded in
 `publish/DREAM-IJCAS/Artifact-Manifest.csv`.
+
+**Submission and post-freeze verification.**
+
+- Frozen V4: https://github.com/dungltr/DreamRobot/tree/v2.1-ijcas-submission (commit `3937257c1402ea74ce3add072a238df9f9275a22`).
+- V5 (accepted post-freeze verification): https://github.com/dungltr/DreamRobot/tree/ffb8034b2780597f00ff6d1a35c722c1602fcef9/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification
+- V5.1 (this documentation revision): see `V5.1-ACCEPTANCE.md` under `publish/DREAM-IJCAS/FINAL-SUBMISSION/verification`.
 
 ---
 
@@ -247,23 +253,40 @@ cd ~/codewhale_recoveryRobotDREAM
 python3 run_gazebo_benchmark.py --mc --runs 20 --noise 0.02 --ablate
 ```
 
-**Expected result:** the `Monte-Carlo` lines print `PE_dream_cl=0.030±0.000 m`; the
-ablation lines print `PE_cl` = `0.030` (except `regress_speed=False` in world A, which
-prints `inf`).
+**Protocol distinction.** The legacy `--mc` diagnostic evaluates single-state offline
+replay and must not be interpreted as the true-position endpoint metric of Table 7. The
+approximately 0.030 m endpoint in historical examples is associated with the replay
+stopping tolerance, not a true-position recovery guarantee. The manuscript's two-state
+noise study separates the estimated state used by the controller from the true state
+used for evaluation. Its archived results are provided in `bench_data/two_state_runs.csv`.
+The `--noise-robustness` mode implements a distinct two-state study; consult the
+version-pinned protocol, archived results and seed policy rather than assuming a new
+command output reproduces the archived file byte-for-byte.
 
-#### 2.3.4 Comparison with 4 other methods (on Gazebo data)
+Table 7 uses 50 runs per world/method with forward seed `5000+r` and return seed
+`9000+r`; this seed policy is not universal (Tables 6 and S13 use `7000+r`). The nominal
+true-position endpoints of about 0.054–0.062 m are reported measurements, not a safety
+guarantee.
+
+#### 2.3.4 Offline baseline comparison (on Gazebo data)
 
 ```bash
 cd ~/codewhale_recoveryRobotDREAM
 python3 benchmark_baselines_gazebo.py --mc
 ```
 
-**Expected result:** prints 3 blocks (World A/B/C), 5 lines each. The last line of each
-block is `dream (R2_th=0.98)`. Compare with the “Offline baseline comparison” table in
-the paper:
-- World A: DREAM `N≈3.0`, `path_max≈0.006` (much smaller than Nyquist `0.206`).
-- World B: DREAM `N≈13.2`, `path_max≈0.058` (smaller than the two-rate `0.149`, with fewer landmarks).
-- World C: DREAM `N≈16.8`, `path_max≈0.088` (smaller than two-rate `0.129`).
+**Expected output and manuscript comparison.** This command performs an offline Monte
+Carlo comparison of twelve methods (eleven baselines plus DREAM) on archived odometry
+traces. The reported counts and reconstruction errors depend on the sampler
+configuration, noise protocol, and counting convention. For manuscript-specific results,
+refer to Table S18, its archived per-run records, and the version-pinned reproduction
+map. Earlier example outputs should not be interpreted as the expected values of the
+final manuscript configuration. The archived Monte Carlo file contains 1,800 records
+(three worlds, twelve methods, fifty runs); the three deterministic matched-budget
+SQUISH-E rows are separate and are not included in that file.
+
+- Table S18 per-run archive: [`S18-perrun-R4.csv`](https://github.com/dungltr/DreamRobot/blob/db4e4aaa83969c53ee50f8b6c167a2eb987d31dd/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/S18-perrun-R4.csv)
+- Version-pinned reproduction map: [`Evidence-Reproduction-Map.md`](https://github.com/dungltr/DreamRobot/blob/4066408bfffd71f6ee2ba375149475d4a825265d/publish/DREAM-IJCAS/FINAL-SUBMISSION/verification/Evidence-Reproduction-Map.md)
 
 ---
 
@@ -271,11 +294,18 @@ the paper:
 
 > **Version note (Table 8):** `main` now terminates each mode with a settle
 > criterion (extended post-trigger timeout). The manuscript Table 8 corridor
-> endpoints are from the original-protocol execution commit `e8916e9`; the
-> archived campaign is commit `a2a59b1`
+> endpoints are from the archived repeat campaign under the original termination
+> protocol: the four `run01` rows at execution commit `e8916e9`, archived at
+> commit `a2a59b1`
 > (`bench_data/gazebo_physics/campaign_20261210T170000Z/`). The `0.060 m` below
-> is the driver's odometry-gate report for that revision, not a general accuracy
-> promise for the current `main`.
+> is the driver's odometry-gate report, not a general accuracy promise; the last
+> ground-truth sample is not guaranteed to be time-aligned with that report (the
+> Auto-2 `run01` last-GT value was recorded mid-motion). The Auto-2 `run02_settle`
+> row is a separate settle diagnostic and is excluded from Table 8. Offline
+> geometric diagnostics (`test_auto_recovery_sim.py`, nominal 100% camera loss)
+> are a separate check, not the physics campaign. The original historical Table 8
+> logs are unavailable; the archived repeat campaign is not a recovery of those
+> logs.
 
 This check runs the **entire real ROS 2 system** (headless Gazebo + ROS nodes) to drive
 the robot and return it home. It runs all 4 Auto modes:
@@ -378,12 +408,12 @@ then use a VNC client to connect to `machine_address:5900`.
 
 | Content in the paper | Check command | Number that must match |
 |---|---|---|
-| DR / recovery-error table (3 worlds, raw sampler-output) | `python3 run_gazebo_benchmark.py --compare` | DR `77.8/69.2/90.9%`, PE `0.030 m` |
+| DR / recovery-error table (3 worlds, raw sampler-output) | `python3 run_gazebo_benchmark.py --compare` | DR `77.8/69.2/90.9%`, PE `0.030 m` (offline replay stopping distance) |
 | R²_th threshold sweep table | `python3 sweep_r2_threshold.py` | PE `0.030 m` (except `inf`) |
 | Theory table (finite-sample c ≈ 0.0168; continuous limit 1/60) | `python3 dream_theory_check.py` | `c ~= 0.0168` (finite-sample) |
-| Monte-Carlo table | `run_gazebo_benchmark.py --mc ...` | PE `0.030±0.000 m` |
-| Ablation table | `run_gazebo_benchmark.py ... --ablate` | PE `0.030` (except `inf`) |
-| 5-method comparison table | `python3 benchmark_baselines_gazebo.py --mc` | N / path_max as in 2.3.4 |
+| Monte-Carlo table (single-state replay) | `run_gazebo_benchmark.py --mc ...` | PE `0.030±0.000 m` (replay stopping tolerance, not Table 7 true position) |
+| Ablation table (single-state replay) | `run_gazebo_benchmark.py ... --ablate` | PE `0.030` (except over-compressed `inf`) |
+| Offline baseline comparison (Table S18) | `python3 benchmark_baselines_gazebo.py --mc` | see Table S18 archive (`S18-perrun-R4.csv`); not a byte-identical reproduction |
 | 4 Auto modes + 100% failure table | `python3 test_auto_recovery_sim.py` (offline) or `run_headless_auto_test.py` (real Gazebo) | error `0.030 m` (offline) / `0.060 m` (Gazebo), `coll=None` |
 | Strategy comparison (geometry vs velocity vs speed_error) | `python3 benchmark_strategy_comparison.py` | N / DR / path error per strategy |
 
@@ -433,7 +463,7 @@ echo "== 1) Offline 4 modes ==" && python3 test_auto_recovery_sim.py
 echo "== 2) Theory ==" && python3 dream_theory_check.py
 echo "== 3) Benchmark DR/PE ==" && python3 run_gazebo_benchmark.py --compare
 echo "== 4) Threshold sweep ==" && python3 sweep_r2_threshold.py
-echo "== 5) Compare 5 methods ==" && python3 benchmark_baselines_gazebo.py --mc
+echo "== 5) Offline baseline comparison (12 methods) ==" && python3 benchmark_baselines_gazebo.py --mc
 ```
 
 ---
