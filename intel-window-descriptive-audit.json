@@ -1,0 +1,27 @@
+{
+  "input_sha256": "8db0ad6231b48bad4118e6a2dc78e83213b2c306be3b4ed80a90969891abfe7b",
+  "input_bytes": 16433447,
+  "parser_ref": "063810c1e4e81cede208cd8bba29175507ca701f",
+  "raw_odom_records": 26915,
+  "filtered_samples": 23908,
+  "duration_s": 2691.287842988968,
+  "path_length_m": 508.7392962430693,
+  "interval_count": 23907,
+  "median_interval_s": 0.0009319782257080078,
+  "mean_interval_s": 0.11257321466469937,
+  "max_interval_s": 3.372992992401123,
+  "full_cap_sample_count": 500,
+  "contiguous_full_cap_blocks": 23409,
+  "full_cap_span_s_quantiles_linear": {
+    "p0": 48.757579922676086,
+    "p5": 51.341884183883664,
+    "p25": 53.864734053611755,
+    "p50": 55.81696403026581,
+    "p75": 57.89011800289154,
+    "p95": 61.54517564773559,
+    "p100": 66.94528007507324
+  },
+  "exact_zero_displacement_pairs": 4396,
+  "exact_zero_displacement_fraction": 0.1838791985610909,
+  "scope": "Contiguous full-cap input blocks, not active DREAM windows conditioned on resets; no event attribution or benchmark re-execution."
+}
